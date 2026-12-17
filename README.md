@@ -8,7 +8,18 @@ mi presupuesto y lo que quiero hacer, ¿me conviene mantenerlo, mejorar una piez
 - Informe **HTML autocontenido** (se abre con doble clic, sin servidor) y **JSON**.
 - Los informes omiten por defecto número de serie, nombre del equipo y usuario.
 
-## Uso rápido (Windows 10/11)
+## La forma fácil: doble clic
+
+Haz doble clic en `quelefalta.exe`. Se abre un asistente que:
+
+1. muestra «Leyendo piezas de tu PC…» y luego lista lo encontrado (procesador, RAM, tarjeta gráfica, discos…);
+2. pregunta para qué usas el PC, cuál uso es el principal, cuánto quieres gastar, si aceptas usados y tu región;
+3. ofrece cargar una cotización CSV (arrastrando el archivo a la ventana) o seguir sin precios;
+4. muestra el resultado y abre el informe completo en el navegador. Los informes quedan en `Documentos\QueLeFaltaAMiPC`.
+
+Desde una terminal, el mismo asistente se abre con `quelefalta asistente`.
+
+## Uso por línea de comandos (Windows 10/11)
 
 ```powershell
 # 1. Escanear este equipo (≈ 8 s) y ver las métricas

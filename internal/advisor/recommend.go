@@ -360,6 +360,17 @@ func recommend(inv *model.Inventory, req model.Request, offers []model.Offer, r 
 		rec.Reason = fmt.Sprintf("Ninguna pieza individual mejora de forma útil %s dentro del presupuesto; el equipo nuevo sí (%s).", prioLabel, repl.opt.ImpactWhy)
 		rec.Confidence = confidence(repl)
 		rec.WouldChangeIf = "Si aparece una pieza compatible que resuelva el recurso limitante por menos dinero."
+	case len(evs) == 0 && pb.Fit != model.FitGood && !continuity:
+		// Sin cotizaciones no se puede decir «las opciones no mejoran»: no hay opciones.
+		rec.Decision = model.DecWaitVerify
+		what := PartLabel(pb.ImpactUpgrade)
+		rec.Headline = "Antes de comprar, cotiza " + what
+		rec.Reason = fmt.Sprintf("Para %s hoy limita %s. Sin cotizaciones cargadas no puedo calcular el costo ni confirmar la compatibilidad de un modelo concreto.", prioLabel, limitingText(pb))
+		if pb.ImpactWhy != "" {
+			rec.Reason += " " + pb.ImpactWhy + "."
+		}
+		rec.Confidence = "baja"
+		rec.WouldChangeIf = "Al cargar ofertas concretas (CSV) se calcula el costo total y se valida la compatibilidad de cada modelo."
 	case continuity && pb.Fit != model.FitGood:
 		rec.Decision = model.DecWaitVerify
 		rec.Headline = "Esperar y verificar: la continuidad operativa es prioritaria"
@@ -592,6 +603,9 @@ func pending(inv *model.Inventory, rec model.Recommendation, up *evaluated, req 
 		seen[q] = true
 		out = append(out, model.PendingCheck{Question: q, Why: why, Blocks: blocks})
 	}
+	if rec.Primary == nil && len(rec.Options) == 0 && rec.Decision == model.DecWaitVerify && !req.ContinuityPriority {
+		add("Consigue una cotización (modelo exacto, tienda, precio y despacho) y cárgala como CSV.", "Sin ofertas no se puede calcular el costo ni validar la compatibilidad de un modelo concreto.", "cualquier compra")
+	}
 	if rec.Primary != nil {
 		title := rec.Primary.Title
 		for _, c := range rec.Primary.Compat.Checks {
@@ -653,4 +667,25 @@ func ResourceLabel(s string) string {
 		return "ninguno"
 	}
 	return s
+}
+
+// PartLabel: nombre legible de un tipo de pieza.
+func PartLabel(k model.PartKind) string {
+	switch k {
+	case model.PartRAM:
+		return "memoria RAM"
+	case model.PartSSD:
+		return "un SSD"
+	case model.PartGPU:
+		return "una tarjeta gráfica"
+	case model.PartCPU:
+		return "un procesador"
+	case model.PartPSU:
+		return "una fuente de poder"
+	case model.PartPC:
+		return "un equipo nuevo"
+	case "":
+		return "la pieza que limita"
+	}
+	return string(k)
 }

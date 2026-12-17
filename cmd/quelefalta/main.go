@@ -32,6 +32,10 @@ func writeJSON(path string, v any) error {
 	return os.WriteFile(path, append(b, '\n'), 0600)
 }
 func main() {
+	if len(os.Args) == 1 && launchedByDoubleClick() {
+		runWizard(true)
+		return
+	}
 	if e := run(os.Args[1:]); e != nil {
 		if errors.Is(e, flag.ErrHelp) {
 			return
@@ -49,6 +53,9 @@ func run(args []string) error {
 	switch args[0] {
 	case "ayuda":
 		help()
+		return nil
+	case "asistente":
+		runWizard(false)
 		return nil
 	case "manual":
 		path := f.String("inventario", "", "ruta del inventario JSON")
@@ -319,4 +326,18 @@ func run(args []string) error {
 		return nil
 	}
 	return fmt.Errorf("subcomando desconocido: %s", args[0])
+}
+
+// runWizard ejecuta el asistente; con pause=true (doble clic) espera Enter antes
+// de cerrar para que la ventana no desaparezca, también si hay un error.
+func runWizard(pause bool) {
+	setupConsole()
+	w := newWizard(os.Stdin, os.Stdout)
+	w.pause = pause
+	if err := w.run(); err != nil {
+		fmt.Fprintln(os.Stdout, "\n  Ocurrió un problema:", err)
+	}
+	if pause {
+		w.ask("\n  Presiona Enter para cerrar esta ventana…")
+	}
 }

@@ -5,6 +5,10 @@ import "fmt"
 func help() {
 	fmt.Print(`Uso: quelefalta <subcomando> [opciones]
 
+  (Doble clic en quelefalta.exe abre el asistente paso a paso.)
+
+  asistente Asistente interactivo: lee las piezas, pregunta usos y presupuesto, y abre el informe. Ejemplo: quelefalta asistente
+
   escanear  Detecta los componentes. Ejemplo: quelefalta escanear --metricas -o inventario.json
   manual    Registra datos de inspección. Ejemplo: quelefalta manual --set psu_watts=550
   evaluar   Recomienda qué hacer. Ejemplo: quelefalta evaluar --fixture demo-ofimatica-ia --perfiles ofimatica,programacion,ia-chat --prioridad programacion --presupuesto 150000 --ofertas testdata/offers/DEMO-ofertas.csv

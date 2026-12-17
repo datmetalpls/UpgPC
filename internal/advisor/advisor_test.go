@@ -103,6 +103,23 @@ func TestDemoSinPresupuestoUtil(t *testing.T) {
 	}
 }
 
+// Sin cotizaciones no puede decir «las opciones no mejoran»: debe pedir cotizar la pieza limitante.
+func TestSinOfertasPideCotizar(t *testing.T) {
+	inv := loadFixture(t, "demo-ofimatica-ia")
+	r := Build(inv, req(model.ProfStudyDev, 150000, model.ProfStudyDev), nil, nil)
+	rec := r.Recommendation
+	if rec.Decision != model.DecWaitVerify || !strings.Contains(rec.Headline, "cotiza") {
+		t.Fatalf("decisión %s: %s", rec.Decision, rec.Headline)
+	}
+	if len(rec.Pending) == 0 {
+		t.Fatal("debe pedir una cotización")
+	}
+	// Y si el equipo ya cumple, sin ofertas sigue siendo «guarda la plata».
+	if d := Build(loadFixture(t, "oficina-cumple"), req(model.ProfOffice, 150000, model.ProfOffice), nil, nil).Recommendation.Decision; d != model.DecSaveMoney {
+		t.Fatalf("oficina sin ofertas: %s", d)
+	}
+}
+
 func TestOficinaQueCumpleGuardaLaPlata(t *testing.T) {
 	inv := loadFixture(t, "oficina-cumple")
 	r := Build(inv, req(model.ProfOffice, 150000, model.ProfOffice), demoOffers(), nil)
