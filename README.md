@@ -115,4 +115,4 @@ En Linux por ahora funcionan la CLI y el asistente de consola. Ese binario todav
 - [docs/reglas.md](docs/reglas.md), [docs/fuentes.md](docs/fuentes.md) y [docs/rubrica.md](docs/rubrica.md): reglas explicables, sus fuentes y la escala de 10 niveles.
 - [docs/ux-reporte.md](docs/ux-reporte.md): decisiones de diseño del informe HTML.
 - [docs/csv-ofertas.md](docs/csv-ofertas.md): formato de la cotización.
-- [docs/backlog.md](docs/backlog.md): lo que falta.
+- [docs/backlog.md](docs/backlog.md): próximas mejoras, entre ellas el cruce de cotizaciones con SoloTodo.
