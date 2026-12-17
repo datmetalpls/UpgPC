@@ -33,7 +33,9 @@ func writeJSON(path string, v any) error {
 }
 func main() {
 	if len(os.Args) == 1 && launchedByDoubleClick() {
-		runWizard(true)
+		if !runGUI(true) {
+			runWizard(true)
+		}
 		return
 	}
 	if e := run(os.Args[1:]); e != nil {
@@ -56,6 +58,11 @@ func run(args []string) error {
 		return nil
 	case "asistente":
 		runWizard(false)
+		return nil
+	case "ventana":
+		if !runGUI(false) {
+			return fmt.Errorf("no se pudo abrir la ventana: falta Microsoft Edge WebView2; usa «quelefalta asistente»")
+		}
 		return nil
 	case "manual":
 		path := f.String("inventario", "", "ruta del inventario JSON")

@@ -509,3 +509,13 @@ func TestApplyCandidate_CPU(t *testing.T) {
 		t.Errorf("CPU socket=%s want LGA1200", newInv.CPU.Socket.V)
 	}
 }
+
+// Una oferta sin formato no es «incompatible»: falta información y se pregunta.
+func TestRAMFormFactorSinDatoEnOferta(t *testing.T) {
+	inv := &model.Inventory{}
+	inv.Memory.FormFactor = model.Str{V: "DIMM", P: model.Detected}
+	checks := checkRAMFormFactor(inv, model.Candidate{Kind: model.PartRAM, Spec: model.PartSpec{CapacityGB: 32}})
+	if len(checks) != 1 || checks[0].Status != model.CompatInsufficient || checks[0].Question == "" {
+		t.Fatalf("%+v", checks)
+	}
+}

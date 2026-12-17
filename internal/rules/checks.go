@@ -37,6 +37,17 @@ func checkRAMFormFactor(inv *model.Inventory, c model.Candidate) []model.Check {
 		})
 		return checks
 	}
+	// Sin formato en la oferta no se puede afirmar que sea incompatible.
+	if candidateFF == "" {
+		checks = append(checks, model.Check{
+			RuleID:   "ram.form_factor",
+			Status:   model.CompatInsufficient,
+			Reason:   "La oferta no indica si el módulo es DIMM o SO-DIMM",
+			Question: fmt.Sprintf("¿El módulo que miras es %s, como el de tu equipo?", currentFF),
+			Evidence: ev,
+		})
+		return checks
+	}
 
 	// Notebook/AIO sin ModelEvidence: no confirmar
 	if (inv.Machine.Type.V == "notebook" || inv.Machine.Type.V == "all-in-one") && !inv.Manual.ModelEvidence.Known() {

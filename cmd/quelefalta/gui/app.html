@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Qué le falta a mi PC</title>
+<style>
+:root{--navy:#12324A;--navy-2:#0B2233;--gold:#E8B04A;--ink:#17222B;--ink-2:#33424E;--muted:#4A5A67;--line:#E1E6EA;--line-2:#C9D3DB;--ok:#1C6B42;--ok-bg:#E3F1E8;--warn:#6B4A08;--warn-bg:#FDF3DC;--bad:#9B2C2C;--bad-bg:#FBE9E9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:14px}
+button,input,select{font:inherit}
+.app{display:flex;height:100%}
+nav{width:220px;flex-shrink:0;background:var(--navy);color:#fff;padding:24px 18px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-bottom:18px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B9CBDA;margin-bottom:8px}
+.step{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#B9CBDA}
+.step .n{width:26px;height:26px;border-radius:13px;border:1px solid #6F8BA3;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.step.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.step.on .n{background:var(--gold);color:var(--navy);border:0;font-weight:700}
+.step.done{color:#fff}
+.step.done .n{background:#2E7D55;border:0;font-weight:700}
+.side-note{margin-top:auto;font-size:12px;line-height:1.6;color:#B9CBDA}
+.side-note b{color:#fff;display:block}
+main{flex:1;min-width:0;display:flex;flex-direction:column;padding:26px 36px 20px;gap:16px;overflow:auto}
+h1:focus{outline:none}
+h1{margin:0;font-size:26px;font-weight:600;color:var(--navy)}
+h2{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--navy)}
+.lead{margin:4px 0 0;color:var(--muted)}
+.screen{display:none;flex-direction:column;gap:16px;flex:1}
+.screen.on{display:flex}
+.grow{flex:1}
+.actions{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.actions .hint{flex:1;font-size:12px;color:var(--muted)}
+.btn{height:40px;padding:0 20px;border-radius:6px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer}
+.btn:hover{background:#F4F6F8}
+.btn.primary{background:var(--navy);border:0;color:#fff;font-weight:600;padding:0 24px}
+.btn.primary:hover{background:var(--navy-2)}
+.btn:disabled{background:#A9B7C2;color:#fff;border:0;cursor:default}
+.btn:focus-visible,.use:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.progress{display:flex;align-items:center;gap:14px}
+.track{flex:1;height:6px;border-radius:3px;background:#DCE4EA;overflow:hidden}
+.bar{width:40%;height:6px;border-radius:3px;background:var(--navy);animation:slide 1.6s ease-in-out infinite}
+.track.full .bar{width:100%;animation:none;background:var(--ok)}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.bar{animation:none;width:100%;opacity:.5}.row{animation:none!important}}
+.secs{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.parts{border:1px solid var(--line);border-radius:8px}
+.row{display:flex;align-items:center;gap:14px;padding:9px 16px;border-top:1px solid var(--line);animation:fadein .25s ease-out}
+.row:first-child{border-top:0}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}}
+.dot{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.dot.ok{background:var(--ok-bg);color:var(--ok)}
+.dot.unk{background:var(--warn-bg);color:var(--warn)}
+.dot.wait{background:#EEF2F5;color:#6B7A86}
+.part{width:140px;flex-shrink:0;font-weight:600}
+.detail{flex:1;min-width:0;color:var(--ink-2)}
+.state{font-size:12px}
+.state.ok{color:var(--ok)}.state.unk{color:var(--warn)}.state.wait{color:#6B7A86}
+.notice{padding:9px 12px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-size:13px}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.use{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:#fff;color:var(--ink);text-align:left;cursor:pointer;font-size:13px}
+.use .box{width:18px;height:18px;flex-shrink:0;border-radius:4px;border:1px solid #8A99A6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.use .lbl{flex:1;min-width:0}
+.use .star{font-size:16px;color:#8A99A6;width:22px;text-align:center;border-radius:4px}
+.use .star:hover{background:#F4F6F8}
+.use[aria-pressed=true]{border-color:var(--navy);background:#EAF0F5}
+.use[aria-pressed=true] .box{background:var(--navy);border:0}
+.use.main .star{color:#B07A12}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field .lab{font-size:13px;font-weight:600;color:var(--ink-2)}
+.field .opt{font-weight:400;color:var(--muted)}
+.field input[type=text],.field select{height:40px;padding:0 12px;border-radius:6px;border:1px solid #A9B7C2;font-size:15px;color:var(--ink);background:#fff}
+.err{font-size:12px;color:var(--bad);min-height:0}
+.seg{display:flex;height:40px;border:1px solid #A9B7C2;border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.drop{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:6px;border:1px dashed #8A99A6;color:var(--muted);font-size:13px}
+.drop.loaded{border-color:#2E7D55;background:#EEF7F1;color:var(--ok)}
+.drop.loaded.demo{border-color:#B07A12;background:var(--warn-bg);color:var(--warn)}
+.drop .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link{border:0;background:none;color:var(--navy);text-decoration:underline;padding:0;cursor:pointer;font-size:13px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--navy)}
+.dropzone-on main{outline:3px dashed var(--gold);outline-offset:-10px}
+.hero{display:flex;gap:16px}
+.rec{flex:1.25;min-width:0;background:var(--navy);color:#fff;border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.rec .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.rec h1{color:#fff;font-size:30px;font-weight:700;line-height:1.15}
+.rec .sub{font-size:16px;font-weight:600;margin:0}
+.rec .why{font-size:13px;line-height:1.5;color:#D5E1EA;margin:0}
+.rec .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:13px;color:#D5E1EA}
+.rec .meta b{color:#fff}
+.cost{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.cost .big{font-size:38px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.cost .small{font-size:13px;color:var(--ink-2)}
+.pill{align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:12px;font-weight:600}
+.box-sec{border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.box-sec label{display:flex;align-items:flex-start;gap:10px;padding:4px 0;font-size:13px}
+.box-sec label input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--navy)}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.sc.hl{border:2px solid var(--navy);background:#EAF0F5}
+.sc .t{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.sc .t span:last-child{font-variant-numeric:tabular-nums}
+.sc .d{font-size:12px;color:var(--muted);margin-top:2px}
+.muted{color:var(--muted);font-size:13px}
+dialog{border:0;border-radius:10px;padding:0;width:min(640px,92vw);box-shadow:0 20px 50px rgba(11,34,51,.35)}
+dialog::backdrop{background:rgba(11,34,51,.45)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+dialog .actions{position:sticky;bottom:-22px;background:#fff;padding:10px 0 2px;margin-bottom:-2px}
+.sim-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink-2)}
+td.up{color:var(--ok);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Pasos">
+<div class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B04A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 10h8"/></svg>Qué le falta a mi PC</div>
+<div class="kicker">Diagnóstico</div>
+<div class="step on" id="st1"><span class="n">1</span><span>Leyendo piezas</span></div>
+<div class="step" id="st2"><span class="n">2</span><span>Tu uso y presupuesto</span></div>
+<div class="step" id="st3"><span class="n">3</span><span>Resultado</span></div>
+<div class="side-note" id="side">No cambia nada en tu equipo. Funciona sin internet y sin permisos de administrador.</div>
+</nav>
+
+<main>
+<!-- 1 · Leyendo piezas -->
+<section class="screen on" id="s1" aria-labelledby="h1a">
+<div><h1 id="h1a">Leyendo piezas de tu PC…</h1><p class="lead" id="lead1">Esto toma unos segundos. Sólo leemos; no se modifica nada.</p></div>
+<div class="progress"><div class="track" id="track" role="progressbar" aria-label="Leyendo piezas"><div class="bar"></div></div><span class="secs" id="secs">0 s</span></div>
+<div class="parts" id="parts" aria-live="polite"></div>
+<div class="notice" id="failed" hidden></div>
+<div class="notice bad" id="scanErr" hidden></div>
+<div class="grow"></div>
+<div class="actions"><button class="btn" id="retry" hidden>Reintentar</button><button class="btn primary" id="next1" disabled>Siguiente</button></div>
+</section>
+
+<!-- 2 · Uso y presupuesto -->
+<section class="screen" id="s2" aria-labelledby="h1b">
+<div><h1 id="h1b">¿Para qué usas tu PC?</h1><p class="lead">Elige todos los que apliquen y toca la ☆ del más importante.</p></div>
+<div class="uses" id="uses"></div>
+<div class="err" id="usesErr"></div>
+<div class="form">
+<div class="field"><label for="budget">¿Cuánto quieres gastar como máximo? <span class="opt">(opcional)</span></label><input type="text" id="budget" inputmode="numeric" placeholder="Por ejemplo 150.000" autocomplete="off"><span class="err" id="budgetErr"></span></div>
+<div class="field"><span class="lab" id="condL">¿Aceptas piezas usadas?</span><div class="seg" role="group" aria-labelledby="condL"><button type="button" id="cNew" aria-pressed="true">Sólo nuevas</button><button type="button" id="cAny" aria-pressed="false">Nuevas o usadas</button></div></div>
+<div class="field"><label for="region">Región o comuna <span class="opt">(para el despacho)</span></label><input type="text" id="region" placeholder="Por ejemplo Metropolitana" autocomplete="off"></div>
+<div class="field"><span class="lab">Cotización con precios <span class="opt">(opcional)</span></span>
+<div class="drop" id="drop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span class="txt" id="dropTxt">Arrastra un CSV aquí o</span><button type="button" class="link" id="pick">elegir archivo</button><button type="button" class="link" id="unpick" hidden>Quitar</button></div>
+<input type="file" id="file" accept=".csv,text/csv" hidden><span class="err" id="csvErr"></span></div>
+</div>
+<label class="check" id="contRow" hidden><input type="checkbox" id="cont"> Priorizo que siga funcionando el software actual del laboratorio por sobre mejorar</label>
+<div class="grow"></div>
+<div class="actions"><span class="hint">Sin cotización igual te decimos si te conviene gastar.</span><button class="btn" id="back2">Atrás</button><button class="btn primary" id="next2">Ver resultado</button></div>
+</section>
+
+<!-- 3 · Resultado -->
+<section class="screen" id="s3" aria-labelledby="rTitle">
+<div class="notice" id="demo" hidden>Precios de demostración: no son precios de mercado.</div>
+<div class="hero">
+<section class="rec"><div class="k">Nuestra recomendación</div><h1 id="rTitle"></h1><p class="sub" id="rSub"></p><p class="why" id="rWhy"></p><div class="meta" id="rMeta"></div></section>
+<section class="cost"><div class="small" style="font-weight:600">Cuánto costaría</div><div class="big" id="cBig"></div><div class="small" id="cNote"></div><div class="small" id="cOffer"></div><div class="pill" id="cInc" hidden></div></section>
+</div>
+<section class="box-sec" id="pendBox"><h2>Antes de pagar, verifica</h2><div id="pend"></div></section>
+<div class="scen" id="scen"></div>
+<p class="muted" id="rChange" hidden></p>
+<div class="grow"></div>
+<div class="actions"><button class="btn" id="back3">Cambiar respuestas</button><button class="btn" id="simBtn">Simular otra pieza</button><button class="btn" id="folder">Abrir carpeta</button><button class="btn primary" id="report">Ver informe completo</button></div>
+</section>
+</main>
+</div>
+
+<dialog id="sim" aria-labelledby="simH">
+<form class="dlg" method="dialog" id="simForm">
+<h2 id="simH" style="font-size:18px">Simular una pieza antes de comprarla</h2>
+<p class="muted" style="margin:0">Escribe los datos de la pieza que estás mirando; calculamos cómo quedaría tu PC. No se compra nada. Los campos con * son obligatorios.</p>
+<div class="field"><label for="simKind">Tipo de pieza</label><select id="simKind"><option value="ram">Memoria RAM</option><option value="ssd">Disco SSD</option><option value="gpu">Tarjeta gráfica</option></select></div>
+<div class="sim-fields" id="simFields"></div>
+<span class="err" id="simErr"></span>
+<div id="simOut"></div>
+<div class="actions"><button class="btn" value="cancel" formnovalidate>Cerrar</button><button class="btn primary" type="button" id="simRun">Simular</button></div>
+</form>
+</dialog>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+const S = { profiles: [], chosen: new Set(), main: "", used: false, csv: null, pc: "" };
+
+function go(n) {
+  for (let i = 1; i <= 3; i++) {
+    $("s" + i).classList.toggle("on", i === n);
+    const st = $("st" + i);
+    st.classList.toggle("on", i === n);
+    st.classList.toggle("done", i < n);
+    st.querySelector(".n").textContent = i < n ? "✓" : String(i);
+  }
+  const h = $("s" + n).querySelector("h1");
+  if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+}
+
+// ---------- 1 · Escaneo ----------
+const PLACEHOLDER = ["Equipo", "Procesador", "Memoria RAM", "Tarjeta gráfica", "Discos", "Placa madre", "Sistema"];
+let timer = null, t0 = 0;
+function partRow(p, kind) {
+  const r = el("div", "row");
+  const mark = { ok: "✓", unk: "?", wait: "·" }[kind];
+  const d = el("span", "dot " + kind, mark); d.setAttribute("aria-hidden", "true");
+  r.append(d, el("span", "part", p.part), el("span", "detail", p.detail), el("span", "state " + kind, { ok: "listo", unk: "no se pudo leer", wait: "en espera" }[kind]));
+  return r;
+}
+function startScan() {
+  $("parts").replaceChildren(...PLACEHOLDER.map((p) => partRow({ part: p, detail: "" }, "wait")));
+  $("track").classList.remove("full"); $("scanErr").hidden = true; $("failed").hidden = true;
+  $("retry").hidden = true; $("next1").disabled = true;
+  $("h1a").textContent = "Leyendo piezas de tu PC…";
+  t0 = Date.now(); clearInterval(timer);
+  timer = setInterval(() => { $("secs").textContent = Math.round((Date.now() - t0) / 1000) + " s"; }, 250);
+  window.qlfScan();
+}
+window.onScan = function (r) {
+  clearInterval(timer);
+  if (r.error) {
+    $("h1a").textContent = "No pude leer las piezas";
+    $("scanErr").textContent = r.error; $("scanErr").hidden = false; $("retry").hidden = false;
+    return;
+  }
+  $("secs").textContent = r.seconds.toFixed(1).replace(".", ",") + " s";
+  $("track").classList.add("full");
+  $("h1a").textContent = "Listo: estas son las piezas de tu PC";
+  const anyUnknown = r.parts.some((p) => !p.known);
+  $("lead1").textContent = anyUnknown ? "Lo marcado con ? no se pudo leer; te lo preguntaremos si hace falta." : "Revisa que coincida con lo que sabes de tu equipo y sigue.";
+  const rows = r.parts.map((p) => partRow(p, p.known ? "ok" : "unk"));
+  const box = $("parts");
+  if (reduce.matches) box.replaceChildren(...rows);
+  else { box.replaceChildren(); rows.forEach((row, i) => setTimeout(() => box.append(row), i * 90)); }
+  if (r.failed && r.failed.length) { $("failed").textContent = "No se pudo leer: " + r.failed.join(", ") + ". El resto del diagnóstico sigue igual."; $("failed").hidden = false; }
+  S.pc = r.summary;
+  $("next1").disabled = false; $("next1").focus();
+};
+$("retry").onclick = startScan;
+$("next1").onclick = () => { setSide(); go(2); };
+function setSide() {
+  const s = $("side"); s.replaceChildren();
+  s.append(el("b", null, "Tu PC"), document.createTextNode(S.pc || "—"));
+}
+
+// ---------- 2 · Uso y presupuesto ----------
+function renderUses() {
+  const box = $("uses"); box.replaceChildren();
+  for (const p of S.profiles) {
+    const on = S.chosen.has(p.id), main = on && S.main === p.id;
+    const b = el("button", "use" + (main ? " main" : "")); b.type = "button";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const box2 = el("span", "box", on ? "✓" : ""); box2.setAttribute("aria-hidden", "true");
+    const star = el("span", "star", on ? (main ? "★" : "☆") : "");
+    star.title = "Marcar como el uso más importante";
+    b.append(box2, el("span", "lbl", p.label), star);
+    if (main) b.setAttribute("aria-description", "uso más importante");
+    b.onclick = (ev) => {
+      if (on && ev.target === star) { S.main = p.id; }
+      else if (on) { S.chosen.delete(p.id); if (S.main === p.id) S.main = [...S.chosen][0] || ""; }
+      else { S.chosen.add(p.id); if (!S.main) S.main = p.id; }
+      $("usesErr").textContent = "";
+      renderUses();
+      box.querySelectorAll(".use")[S.profiles.indexOf(p)].focus();
+    };
+    box.append(b);
+  }
+  $("contRow").hidden = !S.chosen.has("laboratorio");
+}
+function setUsed(v) { S.used = v; $("cNew").setAttribute("aria-pressed", String(!v)); $("cAny").setAttribute("aria-pressed", String(v)); }
+$("cNew").onclick = () => setUsed(false);
+$("cAny").onclick = () => setUsed(true);
+
+function showCSV(r) {
+  const d = $("drop");
+  $("csvErr").textContent = "";
+  if (!r) { S.csv = null; d.className = "drop"; $("dropTxt").textContent = "Arrastra un CSV aquí o"; $("pick").hidden = false; $("unpick").hidden = true; return; }
+  if (r.error) { $("csvErr").textContent = r.error; return; }
+  S.csv = r;
+  d.className = "drop loaded" + (r.demo ? " demo" : "");
+  $("dropTxt").textContent = r.name + " · " + r.count + (r.count === 1 ? " oferta" : " ofertas") + (r.demo ? " (demostración)" : "");
+  $("pick").hidden = true; $("unpick").hidden = false;
+}
+async function readCSV(file) {
+  if (!file) return;
+  if (!/\.csv$/i.test(file.name)) { $("csvErr").textContent = "El archivo debe ser .csv"; return; }
+  if (file.size > 5 * 1024 * 1024) { $("csvErr").textContent = "El archivo es demasiado grande (máximo 5 MB)."; return; }
+  showCSV(await window.qlfOffers(file.name, await file.text()));
+}
+$("pick").onclick = () => $("file").click();
+$("file").onchange = () => { readCSV($("file").files[0]); $("file").value = ""; };
+$("unpick").onclick = () => { window.qlfClearOffers(); showCSV(null); };
+let dragDepth = 0;
+document.addEventListener("dragenter", (e) => { e.preventDefault(); if (++dragDepth === 1 && $("s2").classList.contains("on")) document.body.classList.add("dropzone-on"); });
+document.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove("dropzone-on"); } });
+document.addEventListener("dragover", (e) => e.preventDefault());
+document.addEventListener("drop", (e) => {
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove("dropzone-on");
+  if ($("s2").classList.contains("on")) readCSV(e.dataTransfer.files[0]);
+});
+$("back2").onclick = () => go(1);
+$("next2").onclick = evaluate;
+$("budget").addEventListener("input", () => { $("budgetErr").textContent = ""; });
+
+async function evaluate() {
+  if (S.chosen.size === 0) { $("usesErr").textContent = "Elige al menos un uso."; $("uses").querySelector(".use").focus(); return; }
+  $("next2").disabled = true; $("next2").textContent = "Calculando…";
+  let r;
+  try {
+    r = await window.qlfEvaluate({ profiles: S.profiles.filter((p) => S.chosen.has(p.id)).map((p) => p.id), priority: S.main, budget: $("budget").value, used: S.used, region: $("region").value, continuity: $("cont").checked });
+  } finally { $("next2").disabled = false; $("next2").textContent = "Ver resultado"; }
+  if (r.error) {
+    if (/monto/.test(r.error)) { $("budgetErr").textContent = r.error; $("budget").focus(); } else $("usesErr").textContent = r.error;
+    return;
+  }
+  renderResult(r); go(3);
+}
+
+// ---------- 3 · Resultado ----------
+function renderResult(r) {
+  $("demo").hidden = !r.demo;
+  $("rTitle").textContent = r.title; $("rSub").textContent = r.subtitle; $("rWhy").textContent = r.reason;
+  const meta = $("rMeta"); meta.replaceChildren();
+  const add = (k, v) => { if (!v) return; const s = el("span", null, k + ": "); s.append(el("b", null, v)); meta.append(s); };
+  add("Tu PC hoy", r.tier); add("Confianza", r.confidence); add("Compatibilidad", r.compat);
+  $("cBig").textContent = r.cost; $("cNote").textContent = r.costNote; $("cOffer").textContent = r.offerLine || "";
+  $("cInc").hidden = !r.costIncomplete; $("cInc").textContent = r.costIncomplete || "";
+  const pend = $("pend"); pend.replaceChildren();
+  $("pendBox").hidden = r.pending.length === 0;
+  r.pending.forEach((q) => { const l = el("label"); const c = el("input"); c.type = "checkbox"; l.append(c, el("span", null, q)); pend.append(l); });
+  const sc = $("scen"); sc.replaceChildren();
+  (r.scenarios || []).forEach((s) => {
+    const c = el("div", "sc" + (s.highlight ? " hl" : "")); const t = el("div", "t");
+    t.append(el("span", null, s.name), el("span", null, s.cost)); c.append(t, el("div", "d", s.note || "")); sc.append(c);
+  });
+  $("rChange").hidden = !r.wouldChange; $("rChange").textContent = r.wouldChange ? (/^si /i.test(r.wouldChange) ? "Esto cambiaría " : "Esto cambiaría si: ") + r.wouldChange.replace(/^[A-ZÁÉÍÓÚ]/, (m) => m.toLowerCase()) : "";
+  const s = $("side"); s.replaceChildren(el("b", null, "Pediste"));
+  r.asked.forEach((a) => { s.append(document.createTextNode(a)); s.append(el("br")); });
+}
+$("back3").onclick = () => go(2);
+$("report").onclick = () => window.qlfOpenReport();
+$("folder").onclick = () => window.qlfOpenFolder();
+
+// ---------- Simulador ----------
+const SIM = {
+  ram: [["capacidad_gb", "Capacidad total (GB) *", "16"], ["modulos", "Cantidad de módulos", "1"], ["tipo_memoria", "Tipo", "DDR4"], ["formato", "Formato (DIMM o SO-DIMM)", "DIMM"], ["velocidad_mts", "Velocidad (MT/s)", "3200"]],
+  ssd: [["capacidad_gb", "Capacidad (GB) *", "1000"], ["formato", "Formato", "M.2 2280"], ["interfaz", "Interfaz (NVMe o SATA)", "NVMe"], ["pcie_gen", "Generación PCIe", "3"]],
+  gpu: [["modelo", "Modelo *", "RTX 3060 12GB"], ["vram_gb", "Memoria de video (GB)", "12"], ["largo_mm", "Largo (mm)", "242"], ["fuente_min_w", "Fuente mínima (W)", "550"], ["conector_energia", "Conector (ninguno, 6pin, 8pin…)", "8pin"], ["clase_rendimiento", "Clase de rendimiento (1-10)", "6"]],
+};
+function renderSimFields() {
+  const box = $("simFields"); box.replaceChildren();
+  SIM[$("simKind").value].forEach(([k, label, ph]) => {
+    const f = el("div", "field"); const l = el("label", null, label); l.htmlFor = "sim_" + k;
+    const i = el("input"); i.type = "text"; i.id = "sim_" + k; i.placeholder = "Ej.: " + ph; i.autocomplete = "off";
+    f.append(l, i); box.append(f);
+  });
+  $("simOut").replaceChildren(); $("simErr").textContent = "";
+}
+$("simKind").onchange = renderSimFields;
+$("simBtn").onclick = () => { renderSimFields(); $("sim").showModal(); };
+$("simRun").onclick = async () => {
+  const kind = $("simKind").value;
+  const parts = ["tipo=" + kind];
+  for (const [k] of SIM[kind]) { const v = $("sim_" + k).value.trim().replace(/,/g, "."); if (v) parts.push(k + "=" + v); }
+  const req = SIM[kind][0];
+  if (!$("sim_" + req[0]).value.trim()) { $("simErr").textContent = "Falta: " + req[1].replace(" *", "") + "."; $("sim_" + req[0]).focus(); return; }
+  const r = await window.qlfSimulate(parts.join(","));
+  const out = $("simOut"); out.replaceChildren(); $("simErr").textContent = r.error || "";
+  if (r.error) return;
+  const n = el("div", "notice" + (r.status === "incompatible" ? " bad" : "")); n.textContent = "Compatibilidad: " + r.compat + (r.problems.length ? ". " + r.problems.join(" ") : "");
+  if (r.status === "compatible") { n.style.background = "var(--ok-bg)"; n.style.color = "var(--ok)"; }
+  const t = el("table"); const hd = el("tr"); ["Uso", "Hoy", "Con la pieza"].forEach((h) => hd.append(el("th", null, h))); t.append(hd);
+  r.rows.forEach((x) => { const tr = el("tr"); tr.append(el("td", null, x.label), el("td", null, x.before), el("td", x.better ? "up" : null, x.after)); t.append(tr); });
+  out.append(n, t);
+  if (r.questions.length) { const u = el("ul", "muted"); r.questions.forEach((q) => u.append(el("li", null, q))); out.append(el("p", "muted", "Para confirmarlo, revisa:"), u); }
+};
+
+// ---------- Inicio ----------
+(async () => {
+  const init = await window.qlfInit();
+  S.profiles = init.profiles; renderUses();
+  startScan();
+})();
+</script>
+</body>
+</html>

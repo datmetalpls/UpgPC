@@ -9,7 +9,7 @@ import (
 	"quelefalta/internal/rules"
 )
 
-const AppVersion = "0.1.0"
+const AppVersion = "0.2.0"
 
 // Build arma el informe completo. offers ya viene deduplicado por internal/market.
 func Build(inv *model.Inventory, req model.Request, offers []model.Offer, sources []string) *model.Report {

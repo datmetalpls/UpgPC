@@ -5,9 +5,13 @@ hacer, ¿me conviene mantenerlo, mejorar una pieza o cambiar de equipo?»
 
 ## Stack y límites
 
-- Go 1.27 (toolchain en `C:\Users\cguer\sdk\go\bin`; añade esa carpeta al PATH).
+- Go 1.27 o superior en el PATH.
+- **Ventana (`cmd/quelefalta/gui_*.go`, `gui/app.html`)**: única dependencia externa aprobada,
+  `github.com/jchv/go-webview2` (Windows, sin cgo). El HTML va embebido en el `.exe` y habla con Go por
+  funciones enlazadas (`qlfScan`, `qlfEvaluate`…): no hay servidor ni puertos. `gui_api.go` es independiente
+  de la plataforma y tiene pruebas; el escaneo corre fuera del hilo de la ventana.
 - Sin Python, Electron, ni servicios residentes. **Sin dependencias externas de Go**
-  salvo acuerdo con el arquitecto (stdlib + `syscall`).
+  salvo acuerdo con el arquitecto (stdlib + `syscall`; excepción: WebView2 para la ventana).
 - Diagnóstico básico sin internet, sin admin, sin instalar nada.
 - Metas del núcleo: escaneo < 15 s y pico de memoria < 100 MB (proceso principal),
   midiendo aparte los procesos auxiliares.

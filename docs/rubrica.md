@@ -167,7 +167,7 @@ Al implementar y probar con los fixtures, se identificaron y corrigieron los sig
 ## Cómo ejecutar la calibración
 
 ```bash
-cd C:\Users\cguer\orca\UpgPC
+cd UpgPC
 $env:PATH="$env:USERPROFILE\sdk\go\bin;$env:PATH"
 go test ./internal/rules/... -v -run TestTierCalibration
 ```

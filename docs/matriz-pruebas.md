@@ -50,6 +50,21 @@ las consultas CIM (no un proceso por componente); su memoria se informa por sepa
 WMI/COM nativo desde Go es la vía para bajarla (ver backlog). Los fallos de proveedores no borran el resto del inventario
 (`TestFailedProvider`).
 
+## Ventana gráfica (WebView2), mismo equipo
+
+Recorrido real en la ventana (escaneo → usos → resultado → simulador), manejada por accesibilidad:
+
+| Medición | Valor |
+|---|---|
+| Escaneo dentro de la ventana | 7,9–8,6 s, la ventana no se congela (escaneo en otra goroutine) |
+| Pico RAM del proceso principal | 31,3 MB |
+| Procesos de WebView2 | 8, ≈ 348 MB en total (motor de Edge; se cierran con la ventana) |
+| Resultado para ofimática + programación + IA chat, $150.000 | Guarda la plata · Nivel 7 de 10 · Crucero (igual que el informe) |
+| Doble clic | se oculta y suelta la consola; si falta WebView2 se usa el asistente de consola |
+
+La ventana cumple la meta del proceso principal (< 100 MB), pero WebView2 suma ≈ 350 MB mientras está abierta.
+Quien necesite el mínimo de memoria usa `quelefalta asistente` o la CLI.
+
 ## Defectos encontrados en la revisión de punta a punta (y corregidos)
 
 | Defecto | Riesgo de mala compra | Corrección |
@@ -62,3 +77,4 @@ WMI/COM nativo desde Go es la vía para bajarla (ver backlog). Los fallos de pro
 | Perfil IA chat devolvía un estado fuera del contrato | El asesor no podía valorar mejoras de IA | Mapeo a `cumple / cumple con límites / no cumple` + prueba de contrato |
 | Elegía oferta usada, antigua y sin stock por ser más barata | Compra con precio/stock no vigentes | Con igual impacto, prioriza ofertas vigentes y con stock |
 | Chipset inferido como «AMD SMBus» | Dato falso en inventario | Desde el nombre de la placa (B550) o un dispositivo que nombre el modelo |
+| RAM simulada sin formato marcada «incompatible» («actual DIMM vs candidato ») | Descartar una pieza válida | Sin formato en la oferta ⇒ «falta información» con pregunta (`TestRAMFormFactorSinDatoEnOferta`) |

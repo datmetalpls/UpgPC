@@ -5,9 +5,10 @@ import "fmt"
 func help() {
 	fmt.Print(`Uso: quelefalta <subcomando> [opciones]
 
-  (Doble clic en quelefalta.exe abre el asistente paso a paso.)
+  (Doble clic en quelefalta.exe abre la ventana paso a paso; sin WebView2, el asistente de consola.)
 
   asistente Asistente interactivo: lee las piezas, pregunta usos y presupuesto, y abre el informe. Ejemplo: quelefalta asistente
+  ventana   Abre la ventana gráfica (WebView2): piezas, usos, resultado y simulador. Ejemplo: quelefalta ventana
 
   escanear  Detecta los componentes. Ejemplo: quelefalta escanear --metricas -o inventario.json
   manual    Registra datos de inspección. Ejemplo: quelefalta manual --set psu_watts=550

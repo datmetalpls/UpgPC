@@ -19,7 +19,7 @@ type Provider interface {
 
 func Scan(ctx context.Context) (*model.Inventory, error) {
 	start := time.Now()
-	inv := &model.Inventory{SchemaVersion: model.SchemaVersion, ScannedAt: time.Now().UTC(), Scanner: model.ScannerInfo{Version: "0.1.0", Platform: runtime.GOOS + "/" + runtime.GOARCH, Metrics: &model.ScanMetrics{}}}
+	inv := &model.Inventory{SchemaVersion: model.SchemaVersion, ScannedAt: time.Now().UTC(), Scanner: model.ScannerInfo{Version: "0.2.0", Platform: runtime.GOOS + "/" + runtime.GOARCH, Metrics: &model.ScanMetrics{}}}
 	scanPlatform(ctx, inv)
 	inv.Scanner.Metrics.WallMs = time.Since(start).Milliseconds()
 	inv.Scanner.Metrics.ProcPeakMB = peakMemory()
