@@ -262,7 +262,7 @@ func impactOf(fb, fa model.Fit, pb, pa *model.ProfileResult, kind model.PartKind
 		return "medio", fmt.Sprintf("la tarea prioritaria pasa de «%s» a «%s»", FitLabel(fb), FitLabel(fa))
 	}
 	if pb != nil && pa != nil && pb.Limiting != pa.Limiting && pb.Limiting != "ninguno" && string(kind) == pb.Limiting {
-		return "bajo", fmt.Sprintf("alivia el recurso limitante (%s) pero la tarea sigue en «%s»", pb.Limiting, FitLabel(fa))
+		return "bajo", fmt.Sprintf("alivia el recurso limitante (%s) pero la tarea sigue en «%s»", ResourceLabel(pb.Limiting), FitLabel(fa))
 	}
 	return "nulo", fmt.Sprintf("la tarea prioritaria sigue en «%s»", FitLabel(fa))
 }
@@ -298,7 +298,7 @@ func recommend(inv *model.Inventory, req model.Request, offers []model.Offer, r 
 		evs = append(evs, ev)
 	}
 	sort.SliceStable(evs, func(i, j int) bool { return less(evs[i], evs[j]) })
-	var opts []model.Option
+	opts := []model.Option{}
 	for i := range evs {
 		evs[i].opt.Rank = i + 1
 		opts = append(opts, evs[i].opt)
@@ -462,9 +462,9 @@ func limitingText(p *model.ProfileResult) string {
 		return "sin determinar"
 	}
 	if p.LimitingWhy != "" {
-		return p.Limiting + " (" + p.LimitingWhy + ")"
+		return ResourceLabel(p.Limiting) + " (" + p.LimitingWhy + ")"
 	}
-	return p.Limiting
+	return ResourceLabel(p.Limiting)
 }
 
 func depsText(inv *model.Inventory) string {
@@ -493,7 +493,11 @@ func wouldChange(up *evaluated, evs []evaluated, prioLabel string) string {
 		}
 	}
 	if n > 0 {
-		parts = append(parts, fmt.Sprintf("si alguna de las %d verificaciones pendientes sale negativa (ver «Qué falta verificar»)", n))
+		if n == 1 {
+			parts = append(parts, "si la verificación pendiente sale negativa (ver «Qué falta verificar»)")
+		} else {
+			parts = append(parts, fmt.Sprintf("si alguna de las %d verificaciones pendientes sale negativa (ver «Qué falta verificar»)", n))
+		}
 	}
 	if !up.opt.TotalComplete {
 		parts = append(parts, "si el costo final (despacho u otros) deja la compra fuera del presupuesto")
@@ -527,7 +531,7 @@ func keepScenario(before []model.ProfileResult, req model.Request) model.Scenari
 			s.Covers = append(s.Covers, p.Label+": cumple")
 		case model.FitLimited:
 			s.Covers = append(s.Covers, p.Label+": cumple con límites")
-			s.RemainingLimits = append(s.RemainingLimits, fmt.Sprintf("%s: limitado por %s", p.Label, firstNonEmpty(p.LimitingWhy, p.Limiting)))
+			s.RemainingLimits = append(s.RemainingLimits, fmt.Sprintf("%s: limitado por %s", p.Label, firstNonEmpty(p.LimitingWhy, ResourceLabel(p.Limiting))))
 		case model.FitInsufficient:
 			s.RemainingLimits = append(s.RemainingLimits, fmt.Sprintf("%s: no cumple (%s)", p.Label, firstNonEmpty(p.LimitingWhy, p.Limiting)))
 		default:
@@ -579,7 +583,7 @@ func replaceScenario(r *evaluated, req model.Request) model.Scenario {
 }
 
 func pending(inv *model.Inventory, rec model.Recommendation, up *evaluated, req model.Request) []model.PendingCheck {
-	var out []model.PendingCheck
+	out := []model.PendingCheck{}
 	seen := map[string]bool{}
 	add := func(q, why, blocks string) {
 		if q == "" || seen[q] {
@@ -630,4 +634,23 @@ func pending(inv *model.Inventory, rec model.Recommendation, up *evaluated, req 
 		}
 	}
 	return out
+}
+
+// ResourceLabel: nombre legible del recurso limitante.
+func ResourceLabel(s string) string {
+	switch s {
+	case "ram":
+		return "memoria RAM"
+	case "vram":
+		return "memoria de video (VRAM)"
+	case "gpu":
+		return "tarjeta gráfica"
+	case "cpu":
+		return "procesador"
+	case "so":
+		return "sistema operativo"
+	case "", "ninguno":
+		return "ninguno"
+	}
+	return s
 }

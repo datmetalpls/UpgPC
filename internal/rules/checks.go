@@ -772,7 +772,8 @@ func checkGPUPower(inv *model.Inventory, c model.Candidate) []model.Check {
 				checks = append(checks, model.Check{
 					RuleID:   "gpu.power_conn",
 					Status:   model.CompatInsufficient,
-					Reason:   "Conectores PCIe 8 pines desconocidos (ver pregunta de fuente en gpu.psu_watts)",
+					Reason:   "No se conoce cuántos conectores PCIe de 8 pines tiene la fuente",
+					Question: "Necesito el modelo de tu fuente y saber si tiene un conector PCIe de 8 pines",
 					Evidence: []model.Evidence{{Field: "manual.pcie_8pin", Value: "desconocido", Provenance: model.Unknown, Source: "no detectado"}},
 				})
 			}

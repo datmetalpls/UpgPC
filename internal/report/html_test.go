@@ -431,6 +431,178 @@ func TestCSSMovilSinAnchosFijos(t *testing.T) {
 	}
 }
 
+// visibleText quita <style>, <script> y etiquetas HTML para revisar el texto que lee el usuario.
+func visibleText(h string) string {
+	h = regexp.MustCompile(`(?is)<style[^>]*>.*?</style>`).ReplaceAllString(h, " ")
+	h = regexp.MustCompile(`(?is)<script[^>]*>.*?</script>`).ReplaceAllString(h, " ")
+	h = regexp.MustCompile(`<[^>]+>`).ReplaceAllString(h, " ")
+	return strings.Join(strings.Fields(h), " ")
+}
+
+func TestSinIdentificadoresCrudos(t *testing.T) {
+	r := sampleReport()
+	r.Profiles[2].Fit = model.Fit(model.AIOffload)
+	r.AI = []model.AIResult{{
+		Task: "ia-chat", Model: "Llama 3.1 8B", NeededGB: 5.4, Fit: model.AIOffload, Backend: "CUDA",
+		Notes: []string{"Measured=false: estimación sin benchmark"},
+	}}
+	r.Quality.FitForUse = []string{"ia-chat: ✗ VRAM insuficiente", "Gaming gaming-1080p: ✗ GPU insuficiente"}
+	r.Recommendation.Reason = "Recurso limitante hoy: ram (8 GB)."
+	r.Recommendation.WouldChangeIf = "Cambiaría si cargas una cotización de gpu compatible."
+	r.Tier.LimitedBy = "ram"
+
+	txt := visibleText(render(t, r, Options{}))
+	for _, raw := range []string{
+		"cumple-con-limites", "info-insuficiente", "descarga-parcial-a-ram",
+		"cabe-en-vram", "solo-cpu-ram", "no-cumple", "sin-datos",
+		"guarda-la-plata", "esperar-y-verificar", "sin-stock",
+		"ia-chat", "gaming-1080p", "Measured=false",
+		"ram.form_factor", "memory.form_factor", "manual.psu_watts", "gpu.psu_watts",
+	} {
+		if strings.Contains(txt, raw) {
+			t.Errorf("el texto visible contiene el identificador crudo %q", raw)
+		}
+	}
+	for _, bare := range []string{`\bram\b`, `\bgpu\b`, `\bvram\b`, `\bpsu\b`} {
+		if regexp.MustCompile(bare).MatchString(txt) {
+			t.Errorf("el texto visible contiene un recurso crudo en minúscula (%s)", bare)
+		}
+	}
+	for _, want := range []string{
+		"Descarga parcial a RAM", "Chat (LLM)", "Memoria RAM", "Memoria de video (VRAM)",
+		"Formato de memoria RAM", "Formato de RAM del equipo", "Computador de escritorio",
+		"Juegos 1080p:", "IA local (chat):", "Estimación:",
+	} {
+		if !strings.Contains(txt, want) {
+			t.Errorf("falta la etiqueta humana %q en el texto visible", want)
+		}
+	}
+}
+
+func TestGuardaLaPlataYEsperarYVerificar(t *testing.T) {
+	// Caso «guarda la plata» ($0)
+	rSave := sampleReport()
+	rSave.Recommendation = model.Recommendation{
+		Decision:      model.DecSaveMoney,
+		Headline:      "Guarda la plata: tu PC ya cumple para Ofimática y videollamadas",
+		Reason:        "La tarea prioritaria ya funciona bien.",
+		Confidence:    "media",
+		WouldChangeIf: "Si cambia el uso prioritario.",
+		EstimatedCLP:  0,
+		CostComplete:  true,
+		Scenarios: []model.Scenario{
+			{Kind: model.DecKeep, Title: "Mantener el PC como está", TotalCLP: 0, TotalComplete: true, WithinBudget: true, Available: true},
+			{Kind: model.DecUpgrade, Title: "Mejorar una pieza", Available: false},
+			{Kind: model.DecReplace, Title: "Cambiar de equipo", Available: false},
+		},
+	}
+	hSave := render(t, rSave, Options{})
+	for _, want := range []string{
+		`rec-guarda-la-plata`, "Guarda la plata", "No necesitas comprar ahora",
+		"Tu PC ya cumple para Ofimática y videollamadas",
+		"Sin gasto recomendado por ahora.",
+		"conservas intacto tu presupuesto de $150.000",
+		"el recomendado (guarda la plata)",
+		"Sin cotización disponible",
+	} {
+		if !strings.Contains(hSave, want) {
+			t.Errorf("guarda-la-plata: falta %q", want)
+		}
+	}
+	if strings.Contains(hSave, "Guarda la plata: tu PC") {
+		t.Error("guarda-la-plata: el titular repite el prefijo de la decisión")
+	}
+
+	// Caso «esperar y verificar» con oferta + fuente arrastrada
+	gpuOffer := offer("g1", "NVIDIA GeForce RTX 3060 12GB", model.PartGPU, 289990, 309990, i64(5990), "disponible", false)
+	rWait := sampleReport()
+	rWait.Request.BudgetCLP = 400000
+	rWait.Recommendation = model.Recommendation{
+		Decision:      model.DecWaitVerify,
+		Headline:      "Esperar y verificar antes de comprar NVIDIA GeForce RTX 3060 12GB",
+		Reason:        "Falta confirmar compatibilidad física y de fuente.",
+		Confidence:    "baja",
+		WouldChangeIf: "Cambiaría si la fuente no tiene conector de 8 pines.",
+		Primary: &model.Option{
+			Rank: 1, Kind: model.PartGPU, Title: "NVIDIA GeForce RTX 3060 12GB", Offer: gpuOffer,
+			TotalCLP: 354960, TotalComplete: false, WithinBudget: true,
+			Compat: model.CompatResult{Status: model.CompatInsufficient},
+		},
+		EstimatedCLP: 354960,
+		CostComplete: false,
+		Scenarios: []model.Scenario{
+			{Kind: model.DecKeep, Title: "Mantener", Available: true, TotalComplete: true, WithinBudget: true},
+			{
+				Kind: model.DecUpgrade, Title: "Mejorar con RTX 3060", Available: true, TotalCLP: 354960, TotalComplete: false, WithinBudget: true,
+				MissingCosts: []string{"psu (GPU requiere conector 8pin)"},
+				Items: []model.LineItem{
+					{Description: "NVIDIA GeForce RTX 3060 12GB", CostCLP: 295980, CostKnown: true},
+					{Description: "Fuente 650W", CostCLP: 58980, CostKnown: true},
+				},
+			},
+		},
+	}
+	hWait := render(t, rWait, Options{})
+	for _, want := range []string{
+		`rec-esperar-y-verificar`, "Espera y verifica", "Alto: confirma antes de gastar",
+		"$354.960", "fuente de poder (GPU requiere conector 8pin)",
+		"NVIDIA GeForce RTX 3060 12GB: <strong>$295.980</strong>",
+		"Fuente 650W: <strong>$58.980</strong>",
+	} {
+		if !strings.Contains(hWait, want) {
+			t.Errorf("esperar-y-verificar (con oferta): falta %q", want)
+		}
+	}
+
+	// Caso «esperar y verificar» sin oferta (continuidad operativa)
+	rLab := sampleReport()
+	rLab.Request.BudgetCLP = 300000
+	rLab.Recommendation = model.Recommendation{
+		Decision:     model.DecWaitVerify,
+		Headline:     "Esperar y verificar: la continuidad operativa es prioritaria",
+		EstimatedCLP: 0,
+		CostComplete: false,
+	}
+	hLab := render(t, rLab, Options{})
+	for _, want := range []string{
+		"La continuidad operativa es prioritaria",
+		"Aún sin compra recomendada",
+		"depende de las verificaciones pendientes",
+		"Sin compra cotizada todavía",
+	} {
+		if !strings.Contains(hLab, want) {
+			t.Errorf("esperar-y-verificar (continuidad): falta %q", want)
+		}
+	}
+	if strings.Contains(hLab, "quedan $300.000") {
+		t.Error("esperar-y-verificar sin compra no debe afirmar «quedan $300.000»")
+	}
+}
+
+func TestEscenarioParcialYDespachoSinDuplicar(t *testing.T) {
+	r := sampleReport()
+	r.Recommendation.Scenarios[1].Items = []model.LineItem{
+		{Description: "Kingston Fury 16GB", Offer: r.Recommendation.Primary.Offer, CostCLP: 29990, CostKnown: false},
+	}
+	r.Recommendation.Scenarios[1].MissingCosts = []string{"despacho de Kingston Fury 16GB (Tienda Demo B)"}
+	h := render(t, r, Options{})
+
+	if !strings.Contains(h, `<strong>$29.990</strong> <span class="incompleto">parcial</span>`) {
+		t.Error("un ítem con precio parcial debe mostrar su monto y etiqueta «parcial», no «costo desconocido»")
+	}
+	if strings.Contains(h, "despacho desconocido, despacho de Kingston") {
+		t.Error("no se debe duplicar «despacho desconocido» si ya existe el detalle específico de despacho")
+	}
+	// El escenario «cambiar» tiene Available=false: no debe mostrar «✕ No cabe en el presupuesto»
+	escCambiar := h[strings.Index(h, `id="esc-cambiar"`):strings.Index(h, `id="opciones"`)]
+	if strings.Contains(escCambiar, "No cabe en el presupuesto") {
+		t.Error("un escenario sin ofertas disponibles no debe marcar «No cabe en el presupuesto»")
+	}
+	if !strings.Contains(escCambiar, "Sin cotización disponible") {
+		t.Error("falta «Sin cotización disponible» en escenario no disponible")
+	}
+}
+
 // TestRenderJSON renderiza un informe JSON real (QLF_REPORT_JSON) a QLF_REPORT_HTML.
 // Se omite si no están definidas: sirve para revisar el diseño sin la CLI.
 func TestRenderJSON(t *testing.T) {

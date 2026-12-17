@@ -464,8 +464,12 @@ func evalAIChat(inv *model.Inventory, req model.Request) model.ProfileResult {
 		vram = gpu.DedicatedVRAMGB.V
 	}
 
-	ramGB := inv.Memory.TotalGB.V
-	totalVRAMPlusRAM := vram + ramGB // simplificación: offload a RAM del sistema
+	// Se reservan 4 GB de RAM para el sistema y las aplicaciones abiertas (supuesto documentado).
+	ramGB := inv.Memory.TotalGB.V - aiRAMReserveGB
+	if ramGB < 0 {
+		ramGB = 0
+	}
+	totalVRAMPlusRAM := vram + ramGB
 
 	evidence := []model.Evidence{
 		{Field: "ai.model", Value: spec.ModelName, Provenance: model.UserProvided, Source: "request"},
@@ -505,9 +509,9 @@ func evalAIChat(inv *model.Inventory, req model.Request) model.ProfileResult {
 	return model.ProfileResult{
 		Profile:       model.ProfAIChat,
 		Label:         "IA local - Chat (LLM)",
-		Fit:           model.Fit(fit),
-		WorksToday:    []string{},
-		Limiting:      "vram",
+		Fit:           aiFitToFit(fit),
+		WorksToday:    aiWorksToday(fit),
+		Limiting:      aiLimiting(fit),
 		LimitingWhy:   why,
 		ImpactUpgrade: model.PartGPU,
 		ImpactWhy:     "Más VRAM permite modelos mayores y/o inferencia más rápida",
@@ -734,4 +738,43 @@ func bestDedicatedGPU(inv *model.Inventory) *model.GPU {
 		}
 	}
 	return best
+}
+
+// aiRAMReserveGB: RAM que se deja libre para el sistema al estimar IA local.
+const aiRAMReserveGB = 4
+
+// aiFitToFit traduce el resultado técnico de IA a la aptitud del perfil.
+// Cabe en VRAM => cumple; descarga parcial o sólo CPU => funciona, lento; no cabe => no cumple.
+func aiFitToFit(f model.AIFit) model.Fit {
+	switch f {
+	case model.AIFitsVRAM:
+		return model.FitGood
+	case model.AIOffload, model.AIFitsRAMOnly:
+		return model.FitLimited
+	case model.AINoFit:
+		return model.FitInsufficient
+	}
+	return model.FitUnknown
+}
+
+func aiWorksToday(f model.AIFit) []string {
+	switch f {
+	case model.AIFitsVRAM:
+		return []string{"El modelo cabe completo en la VRAM dedicada (estimado)"}
+	case model.AIOffload:
+		return []string{"Funciona repartiendo el modelo entre VRAM y RAM: más lento que en VRAM (estimado)"}
+	case model.AIFitsRAMOnly:
+		return []string{"Funciona sólo con CPU y RAM: lento, apto para uso ocasional (estimado)"}
+	}
+	return []string{}
+}
+
+func aiLimiting(f model.AIFit) string {
+	if f == model.AIFitsVRAM {
+		return "ninguno"
+	}
+	if f == model.AINoFit {
+		return "ram"
+	}
+	return "vram"
 }

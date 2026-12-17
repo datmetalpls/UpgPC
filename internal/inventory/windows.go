@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"quelefalta/internal/model"
-	"regexp"
 	"runtime"
 	"strings"
 	"syscall"
@@ -164,19 +163,7 @@ func parseWindows(data []byte, inv *model.Inventory) error {
 			break
 		}
 	}
-	for _, device := range sections["pnp"].Data {
-		name := str(device, "Name")
-		lower := strings.ToLower(name)
-		if strings.Contains(lower, "chipset") || strings.Contains(lower, "smbus") || strings.Contains(lower, " lpc") {
-			inv.Board.Chipset = model.S(name, model.Inferred, "cim:Win32_PnPEntity")
-			break
-		}
-	}
-	if !inv.Board.Chipset.Known() {
-		if match := regexp.MustCompile(`(?i)\b[abxhzw][0-9]{3}[a-z]?\b`).FindString(inv.Board.Product.V); match != "" {
-			inv.Board.Chipset = model.S(strings.ToUpper(match), model.Inferred, "modelo de placa")
-		}
-	}
+	inv.Board.Chipset = inferChipset(inv.Board.Product.V, sections["pnp"].Data)
 	bios := first("bios")
 	inv.Board.BIOSVendor = s(bios, "Manufacturer", "cim")
 	inv.Board.BIOSVersion = s(bios, "SMBIOSBIOSVersion", "cim")

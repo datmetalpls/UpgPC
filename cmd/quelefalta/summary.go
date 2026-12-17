@@ -73,9 +73,9 @@ func showReport(r *model.Report, hide bool) {
 	if priority == "" && len(r.Request.Profiles) > 0 {
 		priority = r.Request.Profiles[0]
 	}
-	fmt.Printf("Uso elegido: %v; prioridad: %s; presupuesto: %s\n", r.Request.Profiles, priority, advisor.CLP(r.Request.BudgetCLP))
+	fmt.Printf("Uso elegido: %s; prioridad: %s; presupuesto: %s\n", profileNames(r), profileName(r, priority), advisor.CLP(r.Request.BudgetCLP))
 	rec := r.Recommendation
-	fmt.Printf("DECISIÓN: %s — %s\n", rec.Decision, rec.Headline)
+	fmt.Printf("DECISIÓN: %s — %s\n", strings.ToUpper(decisionLabel(rec.Decision)), rec.Headline)
 	fmt.Printf("Razón: %s\nConfianza: %s\nCambiaría si: %s\n", rec.Reason, rec.Confidence, rec.WouldChangeIf)
 	fmt.Printf("Costo estimado: %s", advisor.CLP(rec.EstimatedCLP))
 	if !rec.CostComplete {
@@ -107,7 +107,7 @@ func showReport(r *model.Report, hide bool) {
 	}
 	fmt.Println("Perfiles:")
 	for _, p := range r.Profiles {
-		fmt.Printf("  %s: %s; limitante: %s\n", p.Label, p.Fit, p.Limiting)
+		fmt.Printf("  %s: %s; limitante: %s\n", p.Label, advisor.FitLabel(p.Fit), limitingLabel(p.Limiting))
 	}
 	if r.DemoData {
 		fmt.Println("DATOS DE DEMOSTRACIÓN: no son precios de mercado")
@@ -115,4 +115,57 @@ func showReport(r *model.Report, hide bool) {
 	if !r.PerfMeasured {
 		fmt.Println("Rendimiento estimado, no medido")
 	}
+}
+
+func decisionLabel(d model.Decision) string {
+	switch d {
+	case model.DecKeep:
+		return "mantener"
+	case model.DecUpgrade:
+		return "mejorar"
+	case model.DecReplace:
+		return "cambiar de equipo"
+	case model.DecWaitVerify:
+		return "esperar y verificar"
+	case model.DecSaveMoney:
+		return "guarda la plata"
+	}
+	return string(d)
+}
+
+func limitingLabel(s string) string {
+	switch s {
+	case "ram":
+		return "memoria RAM"
+	case "vram":
+		return "memoria de video (VRAM)"
+	case "gpu":
+		return "tarjeta gráfica"
+	case "cpu":
+		return "procesador"
+	case "almacenamiento":
+		return "almacenamiento"
+	case "so":
+		return "sistema operativo"
+	case "ninguno", "":
+		return "ninguno"
+	}
+	return s
+}
+
+func profileName(r *model.Report, id model.ProfileID) string {
+	for _, p := range r.Profiles {
+		if p.Profile == id && p.Label != "" {
+			return p.Label
+		}
+	}
+	return string(id)
+}
+
+func profileNames(r *model.Report) string {
+	var out []string
+	for _, id := range r.Request.Profiles {
+		out = append(out, profileName(r, id))
+	}
+	return strings.Join(out, ", ")
 }

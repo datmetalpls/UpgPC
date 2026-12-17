@@ -14,10 +14,18 @@ Dueño: Agy (`internal/report`). Implementación: `html.go` (vista y formato),
 - **Nunca sólo color.** Cada estado lleva icono + texto: compatibilidad
   (✓ Compatible, ◐ Condicional, ✕ Incompatible, ? Falta información — esta última con
   borde discontinuo), procedencia (● detectado, ≈ inferido con borde discontinuo,
-  ✎ usuario, ? desconocido con borde punteado) y aptitud (Cumple / Cumple con límites /
-  No cumple / Sin datos).
+  ✎ usuario, ? desconocido con borde punteado), aptitud (✓ Cumple / ◐ Cumple con límites /
+  ✕ No cumple / ? Sin datos, más estados de IA local como ✓ Cabe en VRAM y
+  ◐ Descarga parcial a RAM) y presupuesto (✓ cabe / ✕ no cabe).
+- **Español de Chile legible (sin identificadores crudos).** Ningún identificador
+  interno (`cumple-con-limites`, `info-insuficiente`, `descarga-parcial-a-ram`,
+  `ia-chat`, `ram`/`gpu`/`vram`/`psu` como recurso, `ram.form_factor`,
+  `memory.form_factor`, `Measured=false`) se muestra crudo al usuario: `html.go`
+  los traduce a etiquetas humanas claras (p. ej. «Memoria RAM», «Formato de memoria RAM»,
+  «Chat (LLM)», «Computador de escritorio»).
 - **Contraste AA** en todas las combinaciones de texto/fondo (tinta #14232e sobre
-  #eef2f3; chips con texto oscuro sobre fondo claro del mismo tono).
+  #eef2f3; chips con texto oscuro sobre fondo claro del mismo tono; paneles oscuros
+  por decisión con contraste ≥ 7:1).
 
 ## Identidad visual: carta náutica
 
@@ -27,8 +35,12 @@ Dueño: Agy (`internal/report`). Implementación: `html.go` (vista y formato),
   (condicional), niebla #33475a (falta información / estimado).
 - Tipografía sin descargas: títulos en serif del sistema (Iowan, Charter, Sitka,
   Cambria o Georgia, según el equipo) y texto en `system-ui`, con cifras tabulares.
-- Un solo elemento protagonista: el panel de la recomendación en azul hondo con curvas
-  de nivel batimétricas en SVG inline (`data:`, sin red).
+- Un solo elemento protagonista: el panel de la recomendación con curvas de nivel
+  batimétricas en SVG inline (`data:`, sin red) y acento cromático propio según la
+  decisión: azul hondo (#0c2a3d) con filete latón para «mejorar»/«cambiar», verde
+  estribor hondo (#0e3428) para «guarda la plata»/«mantener», y pizarra oscura
+  (#232732) con filete ámbar (#e0a82e) para «esperar y verificar». Así «guarda la
+  plata» y «esperar y verificar» son tan claros y legibles a primera vista como «mejorar».
 - Sin etiquetas en MAYÚSCULAS ni separadores «·»: los títulos de la primera pantalla
   son frases («Para qué lo quieres», «Cuánto costaría»…).
 - Jerarquía por radio: 14 px el panel principal, 6 px los bloques y 4 px las tarjetas y tablas.
@@ -69,26 +81,35 @@ Orden fijo, en una grilla de 2 columnas (1 en móvil):
    presupuesto, condición y región.
 2. **Recomendación** — la decisión como frase grande en imperativo
    (Mantén tu PC / Mejora una pieza / Cambia de equipo / Espera y verifica /
-   Guarda la plata), titular, razón, confianza, «Cambiaría si» y la primera opción
-   con su chip de compatibilidad.
+   Guarda la plata) con aviso corto de orientación («No necesitas comprar ahora»,
+   «Alto: confirma antes de gastar», etc.), titular (sin repetir el prefijo de la
+   decisión), razón, confianza, «Cambiaría si» y la primera opción con su chip de
+   compatibilidad.
 3. **Costo estimado** — en CLP con punto de miles (`$150.000`). Si
    `CostComplete=false`, aviso «Costo incompleto: …» con lo que falta (despacho
-   desconocido de la oferta principal + `MissingCosts` del escenario elegido). Indica
-   si el precio es por transferencia o por otros medios y muestra el otro precio.
-   Compara con el presupuesto.
+   desconocido u otros costos del escenario activo, sin duplicar el despacho). Si el
+   escenario activo suma más de una pieza (p. ej. GPU + fuente de poder), muestra el
+   desglose de ítems. Indica si el precio es por transferencia o por otros medios y
+   muestra el otro precio. Para «guarda la plata» ($0) o «esperar y verificar» sin
+   compra cotizada explica el estado del presupuesto sin frases engañosas.
 4. **Qué falta verificar antes de comprar** — `Pending` como lista numerada de
    preguntas, con «Por qué» y «Evita equivocarse en».
 
-Encima, avisos a todo el ancho: datos de demostración, rendimiento estimado,
-inventario de prueba (fixture).
+Encima, franja compacta de avisos: datos de demostración a todo el ancho (`role="alert"`),
+y rendimiento estimado / inventario de prueba en fila compacta para mantener las cuatro
+tarjetas visibles en la primera pantalla de escritorio.
 
 ## Secciones
 
-Escenarios (tres tarjetas, la recomendada con borde grueso) → «Tengo $X, ¿qué cambio
-primero?» (tabla ordenada por `Rank`, precio transferencia y otros medios en líneas
-separadas, despacho, total, cabe/no cabe, chip de compatibilidad, aptitud antes → después
-en el uso prioritario) → compatibilidad detallada (checks con regla, razón, condición,
-pregunta y tabla de evidencia con procedencia y fuente; piezas arrastradas) → perfiles
+Escenarios (tres tarjetas; el recomendado con borde grueso — incluyendo «Mantén tu PC»
+cuando la decisión es «guarda la plata»; escenarios sin ofertas muestran «Sin cotización
+disponible» en lugar de `$0` / «no cabe»; ítems con costo parcial muestran su monto
+junto a la marca «parcial») → «Tengo $X, ¿qué cambio primero?» (tabla ordenada por
+`Rank`, sin duplicar el modelo entre «Pieza» y «Oferta», precio transferencia y otros
+medios en líneas separadas, despacho, total, ✓ cabe / ✕ no cabe, chip de compatibilidad,
+aptitud antes → después en el uso prioritario) → compatibilidad detallada (checks con
+nombre humano de la regla, razón en tinta oscura, condición, pregunta y tabla de
+evidencia con etiquetas humanas, procedencia y fuente; piezas arrastradas) → perfiles
 → IA local → escala de 10 niveles → sistemas operativos → inventario → antes y
 después → fuentes → pie (versión de app, esquema, rúbrica, fecha).
 

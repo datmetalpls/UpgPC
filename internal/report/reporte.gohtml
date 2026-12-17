@@ -5,7 +5,7 @@
 <span class="prov p-{{prov .}}"><span aria-hidden="true">{{provIcon (prov .)}}</span> {{provLabel (prov .)}}</span>
 {{- end -}}
 {{- define "fit" -}}
-<span class="chip f-{{if .}}{{.}}{{else}}sin-datos{{end}}">{{fitLabel .}}</span>
+<span class="chip f-{{if .}}{{.}}{{else}}sin-datos{{end}}"><span aria-hidden="true">{{fitIcon .}}</span> {{fitLabel .}}</span>
 {{- end -}}
 {{- define "oscell" -}}
 {{- if eq . "si"}}<span class="dentro"><span aria-hidden="true">✓</span> Sí</span>
@@ -15,13 +15,13 @@
 {{- end -}}
 {{- define "offer" -}}
 <span class="oferta-modelo">{{.Model}}{{if .Variant}}, {{.Variant}}{{end}}</span>
-<span class="oferta-meta">{{if .URL}}<a href="{{.URL}}" rel="noopener noreferrer">{{.Store}}</a>{{else}}{{.Store}}{{end}}, {{.Condition}}, consultada {{if .QueriedAt}}{{.QueriedAt}}{{else}}en fecha desconocida{{end}}</span>
+<span class="oferta-meta">{{if .URL}}<a href="{{.URL}}" rel="noopener noreferrer">{{.Store}}</a>{{else}}{{.Store}}{{end}}, {{conditionLabel .Condition}}, consultada {{if .QueriedAt}}{{.QueriedAt}}{{else}}en fecha desconocida{{end}}</span>
 <span class="marcas">
   {{- if .IsDemo}}<span class="marca m-demo">Demostración</span>{{end -}}
   {{- if .Stale}}<span class="marca m-aviso">Consulta antigua</span>{{end -}}
   {{- if eq .Stock "disponible"}}<span class="marca m-ok">Con stock</span>{{else}}<span class="marca m-aviso">{{stockLabel .Stock}}</span>{{end -}}
 </span>
-{{- range .Warnings}}<span class="nota-aviso">{{.}}</span>{{end}}
+{{- range .Warnings}}<span class="nota-aviso">{{humanText .}}</span>{{end}}
 {{- end -}}
 <!doctype html>
 <html lang="es-CL">
@@ -61,10 +61,10 @@ header.cabecera{background:var(--sondeo);color:#fff;padding:.9rem 0;border-botto
 .cabecera small{color:#c9dbe6}
 
 /* Avisos */
-.avisos{margin:1rem auto 0;display:grid;gap:.4rem}
-.aviso{margin:0;padding:.45rem .9rem .45rem 2.2rem;border-radius:4px;font-weight:600;border-left:5px solid;position:relative}
-.aviso::before{position:absolute;left:.75rem;top:.42rem;font-weight:800}
-.aviso.demo{background:var(--ambar-bg);border-color:var(--laton);color:#4a3000}
+.avisos{margin:.75rem auto 0;display:flex;flex-wrap:wrap;gap:.4rem .6rem}
+.aviso{margin:0;padding:.35rem .8rem .35rem 2rem;border-radius:4px;font-size:.92rem;font-weight:600;border-left:5px solid;position:relative;flex:1 1 260px}
+.aviso::before{position:absolute;left:.65rem;top:.33rem;font-weight:800}
+.aviso.demo{background:var(--ambar-bg);border-color:var(--laton);color:#4a3000;flex-basis:100%}
 .aviso.demo::before{content:"!"}
 .aviso.estimado{background:var(--niebla-bg);border-color:var(--niebla);color:var(--niebla)}
 .aviso.estimado::before{content:"≈"}
@@ -73,45 +73,55 @@ header.cabecera{background:var(--sondeo);color:#fff;padding:.9rem 0;border-botto
 
 /* Títulos */
 h1,h2,h3,h4{font-family:var(--serif);color:var(--sondeo);line-height:1.2;font-weight:600}
-h2{font-size:1.75rem;margin:3rem 0 .35rem;padding-bottom:.35rem;border-bottom:1px solid var(--linea-2)}
+h2{font-size:1.75rem;margin:2.8rem 0 .35rem;padding-bottom:.35rem;border-bottom:1px solid var(--linea-2)}
 h3{font-size:1.2rem;margin:1rem 0 .4rem}
 h4{font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--suave);margin:.9rem 0 .25rem}
 .intro{color:var(--suave);margin:.3rem 0 1.1rem;max-width:72ch}
 
 /* Primera pantalla */
-.resumen{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1rem}
+.resumen{display:grid;gap:.85rem;grid-template-columns:minmax(0,1fr);margin-top:.8rem}
 @media(min-width:860px){.resumen{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
-.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:1.1rem 1.25rem}
-.bloque h2{font-size:1.05rem;margin:0 0 .6rem;padding:0;border:0;color:var(--suave)}
-#recomendacion{background-color:var(--hondo);color:#e8f1f6;border:0;border-radius:14px;position:relative;overflow:hidden;
+.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:.95rem 1.15rem}
+.bloque h2{font-size:1rem;margin:0 0 .45rem;padding:0;border:0;color:var(--suave)}
+#recomendacion{background-color:var(--hondo);color:#edf5f9;border:0;border-top:5px solid var(--laton);border-radius:12px;position:relative;overflow:hidden;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260' viewBox='0 0 520 260'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M300 40c90-30 200 10 210 80s-80 120-170 110-150-60-140-110 30-60 100-80z'/%3E%3Cpath d='M320 70c60-18 140 8 148 58s-58 86-122 78-104-42-98-78 20-42 72-58z'/%3E%3Cpath d='M345 100c35-10 80 5 85 33s-33 48-70 44-58-24-55-44 12-23 40-33z'/%3E%3Cpath d='M-20 200c80-40 160-20 230 10s130 50 330 10'/%3E%3Cpath d='M-20 230c80-34 170-16 240 12s140 40 320 4'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right -40px top -10px;background-size:620px auto}
-#recomendacion h2{color:#9fbfd2}
-#recomendacion .pares dt{color:#9fbfd2}
+#recomendacion.rec-guarda-la-plata,#recomendacion.rec-mantener{background-color:#0e3428;border-top-color:#4db380;color:#edf7f2}
+#recomendacion.rec-esperar-y-verificar{background-color:#232732;border-top-color:#e0a82e;color:#f3f1eb}
+#recomendacion h2{color:#b8d4e3}
+#recomendacion.rec-guarda-la-plata h2,#recomendacion.rec-mantener h2,#recomendacion.rec-guarda-la-plata .pares dt,#recomendacion.rec-mantener .pares dt{color:#aad8c2}
+#recomendacion.rec-esperar-y-verificar h2,#recomendacion.rec-esperar-y-verificar .pares dt{color:#dfd4b4}
+#recomendacion .pares dt{color:#b8d4e3}
 #recomendacion a{color:#cfe6f3}
-.decision{font:700 clamp(2.4rem,6vw,3.6rem)/1.02 var(--serif);margin:.1rem 0 .45rem;color:#fff;letter-spacing:-.01em}
-.decision.d-guarda-la-plata,.decision.d-mantener{color:#bfe8cf}
-.decision.d-esperar-y-verificar{color:#f8dc93}
-.titular{font:600 1.2rem/1.35 var(--serif);margin:.2rem 0 .5rem}
-#recomendacion p{max-width:60ch}
-.monto{font:700 2.6rem/1.1 var(--serif);margin:0 0 .4rem;color:var(--tinta)}
+.rec-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem .8rem}
+.rec-cue{display:inline-block;font-size:.82rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.rec-guarda-la-plata .rec-cue,.rec-mantener .rec-cue{background:rgba(169,229,197,.18);color:#c8f0d8}
+.rec-esperar-y-verificar .rec-cue{background:rgba(245,197,86,.2);color:#fde293}
+.decision{font:700 clamp(2.1rem,5vw,3.1rem)/1.05 var(--serif);margin:.15rem 0 .35rem;color:#fff;letter-spacing:-.01em}
+.decision.d-guarda-la-plata,.decision.d-mantener{color:#c8f0d8}
+.decision.d-esperar-y-verificar{color:#fde293}
+.titular{font:600 1.12rem/1.35 var(--serif);margin:.15rem 0 .4rem}
+#recomendacion p{max-width:60ch;margin:.35rem 0}
+.monto{font:700 2.35rem/1.1 var(--serif);margin:0 0 .35rem;color:var(--tinta)}
+.monto-sub{font-size:.92rem;color:var(--suave);margin:.1rem 0 .45rem}
 .incompleto{display:inline-block;background:var(--ambar-bg);color:var(--ambar);border-left:4px solid var(--laton);padding:.15rem .55rem;font-weight:600;border-radius:2px}
 .completo{display:inline-block;background:var(--estribor-bg);color:var(--estribor);border-left:4px solid var(--estribor);padding:.15rem .55rem;font-weight:600;border-radius:2px}
-dl.pares{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem .9rem;margin:.7rem 0 0}
+.costo-desglose{margin:.35rem 0 .5rem;padding-left:1.1rem;font-size:.92rem;color:var(--tinta)}
+dl.pares{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem .85rem;margin:.55rem 0 0}
 dl.pares dt{color:var(--suave)}
 dl.pares dd{margin:0}
-ul.perfiles{list-style:none;padding:0;margin:.2rem 0}
-ul.perfiles li{padding:.3rem 0;border-bottom:1px solid var(--linea)}
+ul.perfiles{list-style:none;padding:0;margin:.15rem 0}
+ul.perfiles li{padding:.25rem 0;border-bottom:1px solid var(--linea)}
 ul.perfiles li:last-child{border-bottom:0}
 .prioritario{font-weight:700}
-.estrella{background:var(--laton);color:#fff;border-radius:3px;padding:.05rem .4rem;font-size:.78rem;margin-left:.35rem;white-space:nowrap;font-weight:700}
-ol.pendientes{margin:.2rem 0 0;padding:0;list-style:none;counter-reset:p}
-ol.pendientes li{counter-increment:p;position:relative;padding:.55rem 0 .55rem 2.3rem;border-bottom:1px solid var(--linea)}
+.estrella{display:inline-flex;align-items:center;gap:.2rem;background:var(--laton);color:#fff;border-radius:3px;padding:.05rem .45rem;font-size:.78rem;margin-left:.3rem;white-space:nowrap;font-weight:700;vertical-align:middle}
+ol.pendientes{margin:.15rem 0 0;padding:0;list-style:none;counter-reset:p}
+ol.pendientes li{counter-increment:p;position:relative;padding:.45rem 0 .45rem 2.15rem;border-bottom:1px solid var(--linea)}
 ol.pendientes li:last-child{border-bottom:0}
-ol.pendientes li::before{content:counter(p);position:absolute;left:0;top:.5rem;width:1.6rem;height:1.6rem;border-radius:50%;
-  border:2px solid var(--sondeo);color:var(--sondeo);font-weight:700;font-size:.85rem;display:grid;place-items:center}
-ol.pendientes .pregunta{font-size:1.05rem}
-ol.pendientes .por-que{display:block;color:var(--suave);font-size:.92rem}
+ol.pendientes li::before{content:counter(p);position:absolute;left:0;top:.42rem;width:1.5rem;height:1.5rem;border-radius:50%;
+  border:2px solid var(--sondeo);color:var(--sondeo);font-weight:700;font-size:.82rem;display:grid;place-items:center}
+ol.pendientes .pregunta{font-size:1rem}
+ol.pendientes .por-que{display:block;color:var(--suave);font-size:.9rem}
 
 /* Índice */
 nav.indice{margin:1.6rem 0 0;border-top:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2);padding:.55rem 0}
@@ -120,20 +130,20 @@ nav.indice a{text-decoration:none;color:var(--sondeo)}
 nav.indice a:hover{text-decoration:underline}
 
 /* Estados */
-.chip{display:inline-block;border-radius:999px;padding:.05rem .6rem;font-size:.84rem;font-weight:650;border:1px solid transparent;white-space:nowrap;vertical-align:baseline}
-.c-compatible{background:var(--estribor-bg);color:var(--estribor);border-color:#7fbf98}
-.c-condicional{background:var(--ambar-bg);color:var(--ambar);border-color:#d6a52a}
-.c-incompatible{background:var(--babor-bg);color:var(--babor);border-color:#e0908a}
-.c-info-insuficiente,.c-sin{background:var(--niebla-bg);color:var(--niebla);border-color:#8ea2b6;border-style:dashed}
-.f-cumple{background:var(--estribor-bg);color:var(--estribor)}
-.f-cumple-con-limites{background:var(--ambar-bg);color:var(--ambar)}
-.f-no-cumple{background:var(--babor-bg);color:var(--babor)}
-.f-sin-datos{background:var(--niebla-bg);color:var(--niebla)}
-.ai-cabe-en-vram{background:var(--estribor-bg);color:var(--estribor)}
-.ai-descarga-parcial-a-ram,.ai-solo-cpu-ram{background:var(--ambar-bg);color:var(--ambar)}
-.ai-no-cabe{background:var(--babor-bg);color:var(--babor)}
-.ai-sin-datos{background:var(--niebla-bg);color:var(--niebla)}
-.prov{font-size:.8rem;white-space:nowrap;border-radius:3px;padding:0 .35rem;border:1px solid}
+.chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.05rem .6rem;font-size:.84rem;font-weight:650;border:1px solid transparent;white-space:nowrap;vertical-align:baseline;max-width:100%}
+.chip.c-compatible{background:var(--estribor-bg);color:var(--estribor);border-color:#7fbf98}
+.chip.c-condicional{background:var(--ambar-bg);color:var(--ambar);border-color:#d6a52a}
+.chip.c-incompatible{background:var(--babor-bg);color:var(--babor);border-color:#e0908a}
+.chip.c-info-insuficiente,.chip.c-sin{background:var(--niebla-bg);color:var(--niebla);border-color:#8ea2b6;border-style:dashed}
+.f-cumple,.f-cabe-en-vram{background:var(--estribor-bg);color:var(--estribor);border-color:#7fbf98}
+.f-cumple-con-limites,.f-descarga-parcial-a-ram,.f-solo-cpu-ram{background:var(--ambar-bg);color:var(--ambar);border-color:#d6a52a}
+.f-no-cumple,.f-no-cabe{background:var(--babor-bg);color:var(--babor);border-color:#e0908a}
+.f-sin-datos{background:var(--niebla-bg);color:var(--niebla);border-color:#8ea2b6;border-style:dashed}
+.ai-cabe-en-vram{background:var(--estribor-bg);color:var(--estribor);border-color:#7fbf98}
+.ai-descarga-parcial-a-ram,.ai-solo-cpu-ram{background:var(--ambar-bg);color:var(--ambar);border-color:#d6a52a}
+.ai-no-cabe{background:var(--babor-bg);color:var(--babor);border-color:#e0908a}
+.ai-sin-datos{background:var(--niebla-bg);color:var(--niebla);border-color:#8ea2b6;border-style:dashed}
+.prov{display:inline-flex;align-items:center;gap:.2rem;font-size:.8rem;white-space:nowrap;border-radius:3px;padding:.05rem .38rem;border:1px solid;line-height:1.35}
 .p-detectado{color:var(--estribor);border-color:#7fbf98;background:#f0f8f3}
 .p-inferido{color:var(--ambar);border-color:#d6a52a;background:#fffaea;border-style:dashed}
 .p-usuario{color:#23408e;border-color:#8aa0d8;background:#eef2fd}
@@ -161,24 +171,24 @@ nav.indice a:hover{text-decoration:underline}
 ul.items{padding-left:1.1rem;margin:.3rem 0}
 
 /* Tablas */
-.tabla-scroll{overflow-x:auto;background:var(--papel);border:1px solid var(--linea);border-radius:4px}
+.tabla-scroll{overflow-x:auto;background:var(--papel);border:1px solid var(--linea);border-radius:4px;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
 caption{text-align:left;font:600 1.05rem var(--serif);color:var(--sondeo);padding:.65rem .8rem .25rem}
-th,td{padding:.5rem .7rem;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top;overflow-wrap:normal;word-break:normal}
+.tabla-scroll td .oferta-modelo,.tabla-scroll td .oferta-meta,.tabla-scroll td .fuente{overflow-wrap:anywhere}
 tbody tr:last-child>*{border-bottom:0}
 thead th{background:#e3eaed;font-size:.84rem;color:var(--niebla);font-weight:700}
 tbody th{font-weight:600}
 td.num{text-align:right;white-space:nowrap}
 .fuera{color:var(--babor);font-weight:600}
 .dentro{color:var(--estribor);font-weight:600}
-.flecha{white-space:nowrap}
+.flecha{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.25rem}
 
 /* Compatibilidad */
-.check{border-left:4px solid var(--linea-2);padding:.35rem 0 .35rem .9rem;margin:.7rem 0}
-.check.c-compatible,.check.c-condicional,.check.c-incompatible,.check.c-info-insuficiente{background:none}
-.check.c-compatible{border-color:var(--estribor)}.check.c-condicional{border-color:#d6a52a}
-.check.c-incompatible{border-color:var(--babor)}.check.c-info-insuficiente{border-color:#8ea2b6}
-.regla{font-size:.84rem;color:var(--suave)}
+.check{border-left:4px solid var(--linea-2);padding:.35rem 0 .35rem .9rem;margin:.7rem 0;color:var(--tinta);background:none}
+.check.c-compatible{border-left-color:var(--estribor)}.check.c-condicional{border-left-color:#d6a52a}
+.check.c-incompatible{border-left-color:var(--babor)}.check.c-info-insuficiente{border-left-color:#8ea2b6;border-left-style:dashed}
+.regla{font-size:.86rem;color:var(--suave);font-weight:600}
 .pregunta{font-weight:600}
 
 /* Escala: barras de sondeo, más profundas a mayor nivel */
@@ -210,7 +220,8 @@ details[open] summary{margin-bottom:.6rem}
 .inventario td.desc{color:#6b7280;font-style:italic}
 .fuente{display:block;font-size:.74rem;color:var(--suave);word-break:break-all}
 .nota{font-size:.86rem;color:var(--suave);padding:.1rem .8rem .7rem;margin:0}
-.leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.4rem 0 1rem;font-size:.9rem}
+.leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;margin:.4rem 0 1rem;font-size:.9rem}
+.leyenda-item{display:inline-flex;align-items:center;gap:.35rem}
 
 footer.pie{margin:3.5rem 0 0;padding:1.3rem 0 2.2rem;background:var(--sondeo);color:#c9dbe6;font-size:.88rem;border-top:3px solid var(--laton)}
 footer.pie p{margin:.25rem 0}
@@ -220,8 +231,8 @@ footer.pie p{margin:.25rem 0}
   body{background:#fff;font-size:10.5pt}
   header.cabecera,footer.pie{background:#fff;color:#000;border-color:#000}
   .cabecera small,footer.pie{color:#000}
-  #recomendacion{background:#fff!important;color:#000;border:2px solid #000}
-  #recomendacion h2,#recomendacion .pares dt,.decision{color:#000!important}
+  #recomendacion,#recomendacion.rec-guarda-la-plata,#recomendacion.rec-mantener,#recomendacion.rec-esperar-y-verificar{background:#fff!important;color:#000!important;border:2px solid #000}
+  #recomendacion h2,#recomendacion .pares dt,.decision,.rec-cue{color:#000!important;background:none!important}
   nav.indice,.interruptor,.saltar{display:none!important}
   .tarjeta,.bloque,.check,tr{break-inside:avoid}
   h2{break-after:avoid}
@@ -231,7 +242,9 @@ footer.pie p{margin:.25rem 0}
 /* Ilustraciones */
 .ico{display:block;width:100%;height:100%}
 .decision-fila{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.ico-decision{flex:none;width:clamp(3.5rem,9vw,5.5rem);height:clamp(3.5rem,9vw,5.5rem);color:#e2c27a}
+.ico-decision{flex:none;width:clamp(3.2rem,8vw,4.8rem);height:clamp(3.2rem,8vw,4.8rem);color:#e2c27a}
+.rec-guarda-la-plata .ico-decision,.rec-mantener .ico-decision{color:#a9e5c5}
+.rec-esperar-y-verificar .ico-decision{color:#f5c556}
 .ico-esc{display:inline-block;width:1.5rem;height:1.5rem;vertical-align:-.4rem;margin-right:.4rem;color:var(--sondeo)}
 .tarjeta.elegido .ico-esc{color:var(--laton)}
 .ico-nivel{display:block;width:70%;max-width:2.6rem;aspect-ratio:1;margin:.1rem auto .15rem}
@@ -259,8 +272,8 @@ body.sin-apodos .nivel-resultado{display:block}
   .maqueta .escala li:nth-child(10){animation-delay:.36s}
 }
 @keyframes sondeo{from{transform:scaleY(.08);opacity:.3}to{transform:none;opacity:1}}
-@media(max-width:480px){.chip,.prov,.flecha,.estrella{white-space:normal}dl.pares{grid-template-columns:minmax(0,1fr)}dl.pares dd{margin-bottom:.35rem}.envoltura{padding:0 .8rem}.bloque{padding:1rem}}
-@media(max-width:600px){.maqueta{padding:1rem .3rem 0}.maqueta .escala{transform:rotateX(10deg);gap:3px}.escala li .cara{display:none}.escala .n{font-size:.95rem}}
+@media(max-width:480px){.chip{white-space:normal;border-radius:10px}dl.pares{grid-template-columns:minmax(0,1fr)}dl.pares dd{margin-bottom:.3rem}.envoltura{padding:0 .75rem}.bloque{padding:.85rem .95rem}}
+@media(max-width:600px){.maqueta{padding:1rem .3rem 0}.maqueta .escala{transform:rotateX(10deg);gap:3px}.escala li .cara{display:none}.escala .n{font-size:.95rem}.escala li.activo::after{content:"★";font-size:.75rem}}
 @media print{.maqueta{perspective:none;background:none}.maqueta .escala{transform:none}.maqueta .escala li{animation:none}.escala li::before,.escala li .cara{display:none}}
 </style>
 </head>
@@ -302,20 +315,23 @@ body.sin-apodos .nivel-resultado{display:block}
     </ul>
     <dl class="pares">
       <dt>Presupuesto</dt><dd>{{if gt $r.Request.BudgetCLP 0}}{{clp $r.Request.BudgetCLP}} CLP{{else}}sin indicar{{end}}</dd>
-      {{- if $r.Request.Condition}}<dt>Condición</dt><dd>{{$r.Request.Condition}}</dd>{{end}}
+      {{- if $r.Request.Condition}}<dt>Condición</dt><dd>{{conditionLabel $r.Request.Condition}}</dd>{{end}}
       {{- if $r.Request.Region}}<dt>Región</dt><dd>{{$r.Request.Region}}</dd>{{end}}
       {{- if $r.Request.ContinuityPriority}}<dt>Prioridad</dt><dd>Continuidad operativa primero</dd>{{end}}
     </dl>
   </section>
 
-  <section class="bloque" id="recomendacion" aria-labelledby="t-rec">
-    <h2 id="t-rec">Nuestra recomendación</h2>
+  <section class="bloque rec-{{$rec.Decision}}" id="recomendacion" aria-labelledby="t-rec">
+    <div class="rec-top">
+      <h2 id="t-rec">Nuestra recomendación</h2>
+      {{- with decisionCue $rec.Decision}}<span class="rec-cue">{{.}}</span>{{end}}
+    </div>
     <div class="decision-fila"><p class="decision d-{{$rec.Decision}}">{{decision $rec.Decision}}</p><span class="ico-decision">{{iconoDecision $rec.Decision}}</span></div>
-    {{- if $rec.Headline}}<p class="titular">{{$rec.Headline}}</p>{{end}}
-    {{- if $rec.Reason}}<p>{{$rec.Reason}}</p>{{end}}
+    {{- if $rec.Headline}}<p class="titular">{{cleanHeadline $rec.Decision $rec.Headline}}</p>{{end}}
+    {{- if $rec.Reason}}<p>{{humanText $rec.Reason}}</p>{{end}}
     <dl class="pares">
       <dt>Confianza</dt><dd>{{confLabel $rec.Confidence}}</dd>
-      {{- if $rec.WouldChangeIf}}<dt>Cambiaría si</dt><dd>{{$rec.WouldChangeIf}}</dd>{{end}}
+      {{- if $rec.WouldChangeIf}}<dt>Cambiaría si</dt><dd>{{cleanWouldChangeIf $rec.WouldChangeIf}}</dd>{{end}}
       {{- with $rec.Primary}}
       <dt>Primera opción</dt><dd>{{.Title}} {{template "compat" .Compat.Status}}</dd>
       {{- end}}
@@ -325,10 +341,22 @@ body.sin-apodos .nivel-resultado{display:block}
   <section class="bloque" id="costo" aria-labelledby="t-costo">
     <h2 id="t-costo">Cuánto costaría</h2>
     <p class="monto">{{clp $rec.EstimatedCLP}} <span class="sr">pesos chilenos</span></p>
+    {{- if and (eq $rec.EstimatedCLP 0) (or (eq $rec.Decision "guarda-la-plata") (eq $rec.Decision "mantener"))}}
+    <p class="monto-sub">Sin gasto recomendado por ahora.</p>
+    {{- else if and (eq $rec.EstimatedCLP 0) (eq $rec.Decision "esperar-y-verificar") (not $rec.CostComplete)}}
+    <p class="monto-sub">Aún sin compra recomendada: primero confirma las verificaciones pendientes.</p>
+    {{- end}}
     {{- if $rec.CostComplete}}
     <p><span class="completo">Costo completo</span></p>
     {{- else}}
     <p><span class="incompleto">Costo incompleto: {{join .MissingCosts ", "}}</span></p>
+    {{- end}}
+    {{- if .CostItems}}
+    <ul class="costo-desglose">
+      {{- range .CostItems}}
+      <li>{{humanText .Description}}: {{if .CostKnown}}<strong>{{clp .CostCLP}}</strong>{{else if gt .CostCLP 0}}<strong>{{clp .CostCLP}}</strong> <small>(parcial)</small>{{else}}<em>por confirmar</em>{{end}}</li>
+      {{- end}}
+    </ul>
     {{- end}}
     {{- with .PrimaryOffer}}
     <dl class="pares">
@@ -338,7 +366,7 @@ body.sin-apodos .nivel-resultado{display:block}
     </dl>
     {{- end}}
     {{- if .BudgetNote}}<p>{{.BudgetNote}}</p>{{end}}
-    {{- if $r.DemoData}}<p class="nota-aviso">Calculado con precios de demostración.</p>{{end}}
+    {{- if $r.DemoData}}<p class="nota-aviso">{{if or (gt $rec.EstimatedCLP 0) .PrimaryOffer}}Calculado con precios de demostración (no son precios de mercado).{{else}}Las ofertas evaluadas son de demostración (no son precios de mercado).{{end}}</p>{{end}}
   </section>
 
   <section class="bloque" id="verificar" aria-labelledby="t-ver">
@@ -346,9 +374,9 @@ body.sin-apodos .nivel-resultado{display:block}
     {{- if $rec.Pending}}
     <ol class="pendientes">
       {{- range $rec.Pending}}
-      <li><span class="pregunta">{{.Question}}</span>
-        {{- if .Why}}<span class="por-que">Por qué: {{.Why}}</span>{{end}}
-        {{- if .Blocks}}<span class="por-que">Evita equivocarse en: {{.Blocks}}</span>{{end}}</li>
+      <li><span class="pregunta">{{humanText .Question}}</span>
+        {{- if .Why}}<span class="por-que">Por qué: {{humanText .Why}}</span>{{end}}
+        {{- if .Blocks}}<span class="por-que">Evita equivocarse en: {{humanText .Blocks}}</span>{{end}}</li>
       {{- end}}
     </ol>
     {{- else}}
@@ -374,29 +402,34 @@ body.sin-apodos .nivel-resultado{display:block}
 
 <section id="escenarios" aria-labelledby="t-esc">
   <h2 id="t-esc">Mantener, mejorar o cambiar</h2>
-  <p class="intro">Los tres caminos lado a lado. El marcado con borde grueso es el recomendado.</p>
+  <p class="intro">{{if eq $rec.Decision "esperar-y-verificar"}}Los tres caminos lado a lado. Completa primero las verificaciones pendientes antes de decidir una compra.{{else}}Los tres caminos lado a lado. El marcado con borde grueso es el recomendado.{{end}}</p>
   <div class="tarjetas">
     {{- range $rec.Scenarios}}
-    <article class="tarjeta{{if eq .Kind $rec.Decision}} elegido{{end}}" aria-labelledby="esc-{{.Kind}}">
-      <span class="etiqueta"><span class="ico-esc">{{iconoDecision .Kind}}</span>{{decision .Kind}}{{if eq .Kind $rec.Decision}}, el recomendado{{end}}</span>
+    {{- $elegido := scenarioRecommended $rec .}}
+    <article class="tarjeta{{if $elegido}} elegido{{end}}" aria-labelledby="esc-{{.Kind}}">
+      <span class="etiqueta"><span class="ico-esc">{{iconoDecision .Kind}}</span>{{decision .Kind}}{{if $elegido}}{{if eq $rec.Decision "guarda-la-plata"}}, el recomendado (guarda la plata){{else}}, el recomendado{{end}}{{end}}</span>
       <h3 id="esc-{{.Kind}}">{{if .Title}}{{.Title}}{{else}}{{decision .Kind}}{{end}}</h3>
       {{- if not .Available}}<p class="nota-aviso">No hay ofertas cargadas para armar este camino.</p>{{end}}
       {{- if .Items}}
       <ul class="items">
         {{- range .Items}}
-        <li>{{.Description}}{{with .Offer}} — {{.Store}}{{if .IsDemo}} <span class="marca m-demo">Demo</span>{{end}}{{end}}:
-          {{if .CostKnown}}<strong>{{clp .CostCLP}}</strong>{{else}}<strong>costo desconocido</strong>{{end}}
-          {{- if .Note}}<br><small>{{.Note}}</small>{{end}}</li>
+        <li>{{humanText .Description}}{{with .Offer}} — {{.Store}}{{if .IsDemo}} <span class="marca m-demo">Demostración</span>{{end}}{{end}}:
+          {{if .CostKnown}}<strong>{{clp .CostCLP}}</strong>{{else if gt .CostCLP 0}}<strong>{{clp .CostCLP}}</strong> <span class="incompleto">parcial</span>{{else}}<strong>costo desconocido</strong>{{end}}
+          {{- if .Note}}<br><small>{{humanText .Note}}</small>{{end}}</li>
         {{- end}}
       </ul>
       {{- end}}
+      {{- if .Available}}
       <p><span class="etiqueta">Total</span><br><span class="total">{{clp .TotalCLP}}</span>
-        {{- if not .TotalComplete}} <span class="incompleto">incompleto{{if .MissingCosts}}: {{join .MissingCosts ", "}}{{end}}</span>{{end}}</p>
+        {{- if not .TotalComplete}} <span class="incompleto">incompleto{{if .MissingCosts}}: {{humanText (join .MissingCosts ", ")}}{{end}}</span>{{end}}</p>
       <p>{{if .WithinBudget}}<span class="dentro">✓ Cabe en el presupuesto</span>{{else}}<span class="fuera">✕ No cabe en el presupuesto</span>{{end}}</p>
-      {{- if .Covers}}<h4>Qué cubre</h4><ul>{{range .Covers}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      {{- if .RemainingLimits}}<h4>Qué limitación queda</h4><ul>{{range .RemainingLimits}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      {{- with .Compat}}<h4>Compatibilidad</h4><p>{{template "compat" .Status}} {{.Summary}}</p>{{end}}
-      {{- if .Note}}<p><small>{{.Note}}</small></p>{{end}}
+      {{- else}}
+      <p><span class="etiqueta">Total</span><br><em>Sin cotización disponible</em></p>
+      {{- end}}
+      {{- if .Covers}}<h4>Qué cubre</h4><ul>{{range .Covers}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      {{- if .RemainingLimits}}<h4>Qué limitación queda</h4><ul>{{range .RemainingLimits}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      {{- with .Compat}}<h4>Compatibilidad</h4><p>{{template "compat" .Status}} {{humanText .Summary}}</p>{{end}}
+      {{- if .Note}}<p><small>{{humanText .Note}}</small></p>{{end}}
     </article>
     {{- else}}
     <p>No se calcularon escenarios.</p>
@@ -419,7 +452,7 @@ body.sin-apodos .nivel-resultado{display:block}
     {{- range .Options}}
     <tr>
       <td class="num">{{.Rank}}</td>
-      <th scope="row">{{partLabel .Kind}}<br><small>{{.Title}}</small></th>
+      <th scope="row">{{partLabel .Kind}}{{if and .Title (not (sameOfferTitle .Title .Offer))}}<br><small>{{.Title}}</small>{{end}}</th>
       <td>{{with .Offer}}{{template "offer" .}}{{else}}<em>sin oferta</em>{{end}}</td>
       <td class="num">{{with .Offer}}
         {{- if .PriceTransferCLP}}{{clp .PriceTransferCLP}} <small>transferencia</small>{{else}}<small>transferencia: no informado</small>{{end}}<br>
@@ -427,10 +460,10 @@ body.sin-apodos .nivel-resultado{display:block}
       {{- else}}—{{end}}</td>
       <td>{{with .Offer}}{{shipping .ShippingCLP}}{{else}}—{{end}}</td>
       <td class="num"><strong>{{clp .TotalCLP}}</strong>{{if not .TotalComplete}}<br><span class="incompleto">incompleto</span>{{end}}<br>
-        {{- if .WithinBudget}}<span class="dentro">cabe</span>{{else}}<span class="fuera">no cabe</span>{{end}}</td>
+        {{- if .WithinBudget}}<span class="dentro">✓ cabe</span>{{else}}<span class="fuera">✕ no cabe</span>{{end}}</td>
       <td>{{template "compat" .Compat.Status}}</td>
       <td><span class="flecha">{{template "fit" .FitBefore}} <span aria-label="pasa a">→</span> {{template "fit" .FitAfter}}</span><br>
-        <strong>{{impactLabel .Impact}}</strong>{{if .ImpactWhy}}: {{.ImpactWhy}}{{end}}</td>
+        <strong>{{impactLabel .Impact}}</strong>{{if .ImpactWhy}}: {{humanText .ImpactWhy}}{{end}}</td>
     </tr>
     {{- end}}
     </tbody>
@@ -445,29 +478,32 @@ body.sin-apodos .nivel-resultado{display:block}
   <h2 id="t-comp">Compatibilidad detallada</h2>
   <div class="leyenda" aria-label="Leyenda de procedencia">
     <span>Procedencia de cada dato:</span>
-    {{template "prov" "detectado"}} {{template "prov" "inferido"}} {{template "prov" "usuario"}} {{template "prov" "desconocido"}}
+    <span class="leyenda-item">{{template "prov" "detectado"}}</span>
+    <span class="leyenda-item">{{template "prov" "inferido"}}</span>
+    <span class="leyenda-item">{{template "prov" "usuario"}}</span>
+    <span class="leyenda-item">{{template "prov" "desconocido"}}</span>
   </div>
   {{- range .Options}}
   <article class="tarjeta" aria-labelledby="comp-{{.Rank}}" style="margin-bottom:1rem">
     <h3 id="comp-{{.Rank}}">{{.Rank}}. {{.Title}} {{template "compat" .Compat.Status}}</h3>
-    {{- if .Compat.Summary}}<p>{{.Compat.Summary}}</p>{{end}}
+    {{- if .Compat.Summary}}<p>{{humanText .Compat.Summary}}</p>{{end}}
     {{- range .Compat.Checks}}
     <div class="check c-{{.Status}}">
-      <p>{{template "compat" .Status}} <span class="regla">{{.RuleID}}</span><br>{{.Reason}}</p>
-      {{- if .Condition}}<p><strong>Condición:</strong> {{.Condition}}</p>{{end}}
-      {{- if .Question}}<p class="pregunta">Pregunta: {{.Question}}</p>{{end}}
+      <p>{{template "compat" .Status}} <span class="regla" title="{{.RuleID}}">{{ruleLabel .RuleID}}</span><br>{{humanText .Reason}}</p>
+      {{- if .Condition}}<p><strong>Condición:</strong> {{humanText .Condition}}</p>{{end}}
+      {{- if .Question}}<p class="pregunta">Pregunta: {{humanText .Question}}</p>{{end}}
       {{- if .Evidence}}
       <div class="tabla-scroll"><table>
         <caption>Evidencia</caption>
         <thead><tr><th scope="col">Dato</th><th scope="col">Valor</th><th scope="col">Procedencia</th><th scope="col">Fuente</th></tr></thead>
-        <tbody>{{range .Evidence}}<tr><td class="regla">{{.Field}}</td><td>{{if .Value}}{{.Value}}{{else}}<em>desconocido</em>{{end}}</td><td>{{template "prov" .Provenance}}</td><td>{{.Source}}</td></tr>{{end}}</tbody>
+        <tbody>{{range .Evidence}}<tr><td class="regla" title="{{.Field}}">{{fieldLabel .Field}}</td><td>{{if .Value}}{{humanText .Value}}{{else}}<em>desconocido</em>{{end}}</td><td>{{template "prov" .Provenance}}</td><td>{{.Source}}</td></tr>{{end}}</tbody>
       </table></div>
       {{- end}}
     </div>
     {{- end}}
     {{- if .Compat.Requires}}
     <h4>Arrastra otras piezas</h4>
-    <ul>{{range .Compat.Requires}}<li>{{partLabel .Kind}}: {{.Reason}}{{if .Hard}} <strong>(obligatorio)</strong>{{else}} (sólo si la verificación sale mal){{end}}</li>{{end}}</ul>
+    <ul>{{range .Compat.Requires}}<li>{{partLabel .Kind}}: {{humanText .Reason}}{{if .Hard}} <strong>(obligatorio)</strong>{{else}} (sólo si la verificación sale mal){{end}}</li>{{end}}</ul>
     {{- end}}
   </article>
   {{- else}}
@@ -482,9 +518,9 @@ body.sin-apodos .nivel-resultado{display:block}
     <article class="tarjeta" aria-labelledby="perf-{{.Profile}}">
       <h3 id="perf-{{.Profile}}">{{.Label}}{{if eq .Profile $r.Request.Priority}} <span class="estrella">★ prioritario</span>{{end}}</h3>
       <p>{{template "fit" .Fit}} {{if .Estimated}}<span class="estimado-tag">estimado</span>{{else}}<span class="medido-tag">medido</span>{{end}}</p>
-      {{- if .WorksToday}}<h4>Qué funciona hoy</h4><ul>{{range .WorksToday}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      <h4>Recurso limitante</h4><p><strong>{{if .Limiting}}{{.Limiting}}{{else}}sin datos{{end}}</strong>{{if .LimitingWhy}}: {{.LimitingWhy}}{{end}}</p>
-      {{- if .ImpactUpgrade}}<h4>Qué mejora tendría impacto</h4><p><strong>{{partLabel .ImpactUpgrade}}</strong>{{if .ImpactWhy}}: {{.ImpactWhy}}{{end}}</p>{{end}}
+      {{- if .WorksToday}}<h4>Qué funciona hoy</h4><ul>{{range .WorksToday}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      <h4>Recurso limitante</h4><p><strong>{{resourceLabel .Limiting}}</strong>{{if .LimitingWhy}}: {{humanText .LimitingWhy}}{{end}}</p>
+      {{- if .ImpactUpgrade}}<h4>Qué mejora tendría impacto</h4><p><strong>{{partLabel .ImpactUpgrade}}</strong>{{if .ImpactWhy}}: {{humanText .ImpactWhy}}{{end}}</p>{{end}}
     </article>
   {{- else}}
     <p>No se evaluaron perfiles.</p>
@@ -501,12 +537,12 @@ body.sin-apodos .nivel-resultado{display:block}
     <tbody>
     {{- range $r.AI}}
     <tr>
-      <th scope="row">{{.Task}}</th><td>{{.Model}}</td>
+      <th scope="row">{{aiTaskLabel .Task}}</th><td>{{.Model}}</td>
       <td class="num">{{if .NeededGB}}≈ {{gb .NeededGB}}{{else}}sin datos{{end}}</td>
-      <td><span class="chip ai-{{.Fit}}">{{aiFitLabel .Fit}}</span></td>
+      <td><span class="chip ai-{{.Fit}}"><span aria-hidden="true">{{aiFitIcon .Fit}}</span> {{aiFitLabel .Fit}}</span></td>
       <td>{{if .Backend}}{{.Backend}}{{else}}—{{end}}</td>
       <td>{{if .Measured}}<span class="medido-tag">medido</span>{{if .TokensPerS}} {{num .TokensPerS}} tokens/s{{end}}{{else}}<span class="estimado-tag">estimación</span>{{end}}</td>
-      <td>{{if .Notes}}<ul>{{range .Notes}}<li>{{.}}</li>{{end}}</ul>{{end}}</td>
+      <td>{{if .Notes}}<ul>{{range .Notes}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}</td>
     </tr>
     {{- end}}
     </tbody>
@@ -538,7 +574,7 @@ body.sin-apodos .nivel-resultado{display:block}
     {{if .Tier.Estimated}}<span class="estimado-tag">estimado</span>{{end}}</span></p>
   {{- end}}
   {{- if .Tier.Reasons}}<ul>{{range .Tier.Reasons}}<li>{{.}}</li>{{end}}</ul>{{end}}
-  {{- if .Tier.LimitedBy}}<p><strong>Limita el nivel:</strong> {{.Tier.LimitedBy}}</p>{{end}}
+  {{- if .Tier.LimitedBy}}<p><strong>Limita el nivel:</strong> {{resourceLabel .Tier.LimitedBy}}</p>{{end}}
 
   <div class="tarjetas">
     <article class="tarjeta" aria-labelledby="t-apt">
@@ -548,10 +584,10 @@ body.sin-apodos .nivel-resultado{display:block}
     <article class="tarjeta" aria-labelledby="t-cal">
       <h3 id="t-cal">Calidad de la configuración</h3>
       <p><strong>{{qualityLabel $r.Quality.Score}}</strong></p>
-      {{- if $r.Quality.Balance}}<h4>Equilibrio</h4><ul>{{range $r.Quality.Balance}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      {{- if $r.Quality.Expansion}}<h4>Margen de expansión</h4><ul>{{range $r.Quality.Expansion}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      {{- if $r.Quality.FitForUse}}<h4>Adecuación al uso</h4><ul>{{range $r.Quality.FitForUse}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      {{- if $r.Quality.NotRated}}<h4>No evaluado (sin evidencia)</h4><ul>{{range $r.Quality.NotRated}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      {{- if $r.Quality.Balance}}<h4>Equilibrio</h4><ul>{{range $r.Quality.Balance}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      {{- if $r.Quality.Expansion}}<h4>Margen de expansión</h4><ul>{{range $r.Quality.Expansion}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      {{- if $r.Quality.FitForUse}}<h4>Adecuación al uso</h4><ul>{{range $r.Quality.FitForUse}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
+      {{- if $r.Quality.NotRated}}<h4>No evaluado (sin evidencia)</h4><ul>{{range $r.Quality.NotRated}}<li>{{humanText .}}</li>{{end}}</ul>{{end}}
     </article>
   </div>
 
@@ -611,10 +647,10 @@ body.sin-apodos .nivel-resultado{display:block}
   {{- if $r.Redacted}}<p class="intro">Por privacidad se omitieron el número de serie, el nombre del equipo y el usuario.</p>{{end}}
   <p class="intro">Escaneado el {{when $r.Inventory.ScannedAt}}{{with $r.Inventory.Scanner}}{{if .Platform}}, plataforma {{.Platform}}{{end}}{{if .Version}}, escáner {{.Version}}{{end}}, {{if .Admin}}con{{else}}sin{{end}} permisos de administrador{{end}}.</p>
   <div class="leyenda" aria-label="Leyenda de procedencia">
-    {{template "prov" "detectado"}} leído del sistema
-    {{template "prov" "inferido"}} deducido
-    {{template "prov" "usuario"}} ingresado a mano
-    {{template "prov" "desconocido"}} no se pudo obtener
+    <span class="leyenda-item">{{template "prov" "detectado"}} leído del sistema</span>
+    <span class="leyenda-item">{{template "prov" "inferido"}} deducido</span>
+    <span class="leyenda-item">{{template "prov" "usuario"}} ingresado a mano</span>
+    <span class="leyenda-item">{{template "prov" "desconocido"}} no se pudo obtener</span>
   </div>
   <div class="inventario">
   {{- range .Inventory}}
@@ -639,7 +675,7 @@ body.sin-apodos .nivel-resultado{display:block}
 
   {{- if $r.Inventory.Deps}}
   <h3>Dependencias críticas</h3>
-  <ul>{{range $r.Inventory.Deps}}<li><strong>{{.Name}}</strong> ({{.Kind}}): {{.Requirement}}{{if .Notes}} — {{.Notes}}{{end}}</li>{{end}}</ul>
+  <ul>{{range $r.Inventory.Deps}}<li><strong>{{.Name}}</strong> ({{depKindLabel .Kind}}): {{.Requirement}}{{if .Notes}} — {{.Notes}}{{end}}</li>{{end}}</ul>
   {{- end}}
 
   {{- with $r.Inventory.Bench}}
@@ -697,7 +733,7 @@ body.sin-apodos .nivel-resultado{display:block}
   <div class="tabla-scroll" role="region" aria-labelledby="t-diff" tabindex="0">
   <table>
     <thead><tr><th scope="col">Dato</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead>
-    <tbody>{{range .Changes}}<tr><th scope="row" class="regla">{{.Field}}</th><td>{{if .Before}}{{.Before}}{{else}}—{{end}}</td><td>{{if .After}}{{.After}}{{else}}—{{end}}</td></tr>{{end}}</tbody>
+    <tbody>{{range .Changes}}<tr><th scope="row" class="regla" title="{{.Field}}">{{fieldLabel .Field}}</th><td>{{if .Before}}{{.Before}}{{else}}—{{end}}</td><td>{{if .After}}{{.After}}{{else}}—{{end}}</td></tr>{{end}}</tbody>
   </table>
   </div>
   {{- else}}
