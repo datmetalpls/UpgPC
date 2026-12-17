@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "laboratorio-windows-especifico",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {"type": {"v": "desktop", "p": "detectado"}, "manufacturer": {"v": "Dell Inc.", "p": "detectado"}, "model": {"v": "OptiPlex MT laboratorio (fixture)", "p": "detectado"}, "oem": {"v": true, "p": "detectado"}},
+  "cpu": {"name": {"v": "Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "cores": {"v": 4, "p": "detectado"}, "threads": {"v": 4, "p": "detectado"}, "socket": {"v": "LGA1150", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {"manufacturer": {"v": "Dell Inc.", "p": "detectado"}, "product": {"v": "0FIXLB", "p": "detectado"}, "chipset": {"v": "Intel Q87", "p": "inferido"}, "bios_version": {"v": "A25", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "Legacy", "p": "detectado"}, "secure_boot": {"v": false, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "1.2", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 8, "p": "detectado"}, "type": {"v": "DDR3", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"},
+    "slots_total": {"v": 4, "p": "detectado"}, "slots_used": {"v": 2, "p": "detectado"},
+    "modules": [
+      {"slot": {"v": "DIMM1", "p": "detectado"}, "capacity_gb": {"v": 4, "p": "detectado"}, "speed_mts": {"v": 1600, "p": "detectado"}, "type": {"v": "DDR3", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}},
+      {"slot": {"v": "DIMM2", "p": "detectado"}, "capacity_gb": {"v": 4, "p": "detectado"}, "speed_mts": {"v": 1600, "p": "detectado"}, "type": {"v": "DDR3", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}
+    ]
+  },
+  "gpus": [{"name": {"v": "Intel(R) HD Graphics 4600", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"}, "dedicated_vram_gb": {"v": 0.03, "p": "detectado"}, "shared_memory_gb": {"v": 1.7, "p": "detectado"}}],
+  "storage": [{"model": {"v": "ST500DM002-1BD142", "p": "detectado"}, "size_gb": {"v": 500, "p": "detectado"}, "media_type": {"v": "HDD", "p": "detectado"}, "bus": {"v": "SATA", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 10 Enterprise LTSC 2019", "p": "detectado"}, "version": {"v": "1809", "p": "detectado"}, "build": {"v": "17763", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {"free_sata_ports": {"v": 2, "p": "usuario"}},
+  "dependencies": [
+    {"name": "Software de control del espectrofotómetro (fixture) v4.2", "kind": "software", "requirement": "Windows 10 1809 x64; no certificado en versiones posteriores"},
+    {"name": "Driver del instrumento", "kind": "driver", "requirement": "Driver firmado sólo para Windows 10 x64"},
+    {"name": "Interfaz del instrumento", "kind": "puerto", "requirement": "Puerto serie RS-232 nativo"},
+    {"name": "Licencia", "kind": "licencia", "requirement": "Dongle USB atado al equipo"}
+  ]
+}

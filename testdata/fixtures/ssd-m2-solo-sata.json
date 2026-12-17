@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "ssd-m2-solo-sata",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {"type": {"v": "notebook", "p": "detectado"}, "manufacturer": {"v": "HP", "p": "detectado"}, "model": {"v": "Notebook 15 2018 (fixture)", "p": "detectado"}, "sku": {"v": "FIXTURE-HP15-SATA", "p": "detectado"}, "oem": {"v": true, "p": "detectado"}},
+  "cpu": {"name": {"v": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "cores": {"v": 4, "p": "detectado"}, "threads": {"v": 8, "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {"manufacturer": {"v": "HP", "p": "detectado"}, "product": {"v": "83FIX", "p": "detectado"}, "bios_version": {"v": "F.45", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": true, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 8, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "SO-DIMM", "p": "detectado"},
+    "slots_total": {"v": 2, "p": "detectado"}, "slots_used": {"v": 1, "p": "detectado"},
+    "modules": [{"slot": {"v": "Bottom-Slot 1(left)", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 2400, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "SO-DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}]
+  },
+  "gpus": [{"name": {"v": "Intel(R) UHD Graphics 620", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"}, "dedicated_vram_gb": {"v": 0.125, "p": "detectado"}, "shared_memory_gb": {"v": 3.9, "p": "detectado"}}],
+  "storage": [{"model": {"v": "WDC WDS240G2G0B-00EPW0", "p": "detectado"}, "size_gb": {"v": 240, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "SATA", "p": "detectado"}, "form_factor": {"v": "M.2 2280", "p": "inferido"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 10 Home", "p": "detectado"}, "version": {"v": "22H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {
+    "m2_slots": [{"name": "M.2 principal", "free": false, "key": "B+M", "protocols": ["SATA"], "max_length": 2280, "p": "usuario"}],
+    "model_evidence": {"v": "Manual de servicio del modelo (fixture): M.2 2280 sólo SATA", "p": "usuario"}
+  }
+}

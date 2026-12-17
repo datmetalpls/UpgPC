@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "oficina-cumple",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {"type": {"v": "desktop", "p": "detectado"}, "manufacturer": {"v": "HP", "p": "detectado"}, "model": {"v": "ProDesk SFF oficina (fixture)", "p": "detectado"}, "oem": {"v": true, "p": "detectado"}},
+  "cpu": {"name": {"v": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "cores": {"v": 6, "p": "detectado"}, "threads": {"v": 12, "p": "detectado"}, "socket": {"v": "LGA1200", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {"manufacturer": {"v": "HP", "p": "detectado"}, "product": {"v": "8FIX", "p": "detectado"}, "chipset": {"v": "Intel Q470", "p": "inferido"}, "bios_version": {"v": "S07 02.15.00", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": true, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 16, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"},
+    "slots_total": {"v": 2, "p": "detectado"}, "slots_used": {"v": 2, "p": "detectado"},
+    "modules": [
+      {"slot": {"v": "DIMM1", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 2666, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}},
+      {"slot": {"v": "DIMM2", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 2666, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}
+    ]
+  },
+  "gpus": [{"name": {"v": "Intel(R) UHD Graphics 630", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"}, "dedicated_vram_gb": {"v": 0.125, "p": "detectado"}, "shared_memory_gb": {"v": 7.9, "p": "detectado"}}],
+  "storage": [{"model": {"v": "SAMSUNG MZVLB512HBJQ", "p": "detectado"}, "size_gb": {"v": 512, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "NVMe", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 11 Pro", "p": "detectado"}, "version": {"v": "24H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {}
+}

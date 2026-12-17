@@ -1,0 +1,14 @@
+# DEMOSTRACION: precios ficticios para probar el programa. NO son precios de mercado.
+tipo,modelo,sku,variante,tienda,url,condicion,precio_transferencia,precio_otros_medios,despacho,stock,fecha_consulta,region,capacidad_gb,modulos,tipo_memoria,velocidad_mts,formato,interfaz,pcie_gen,largo_mm,ranuras,tdp_w,fuente_min_w,conector_energia,perfil_bajo,socket,vram_gb,watts,alto_mm,nucleos,hilos,clase_rendimiento
+ram,Kingston Fury Beast DDR4 3200 CL16,KF432C16BBK2/32,32GB 2x16,Tienda Demo A,,nuevo,64990,68990,3990,disponible,2026-12-15,Metropolitana,32,2,DDR4,3200,DIMM,,,,,,,,,,,,,,,
+ram,Kingston Fury Beast DDR4 3200 CL16,KF432C16BBK2/16,16GB 2x8,Tienda Demo A,,nuevo,36990,39990,3990,disponible,2026-12-15,Metropolitana,16,2,DDR4,3200,DIMM,,,,,,,,,,,,,,,
+ram,Kingston Fury Beast DDR4 3200 CL16,KF432C16BB/16,16GB 1x16,Tienda Demo B,,nuevo,29990,31990,,disponible,2026-12-14,Metropolitana,16,1,DDR4,3200,DIMM,,,,,,,,,,,,,,,
+ram,Crucial DDR4 3200 SO-DIMM,CT16G4SFRA32A,16GB 1x16,Tienda Demo B,,nuevo,27990,29990,,disponible,2026-12-14,Metropolitana,16,1,DDR4,3200,SO-DIMM,,,,,,,,,,,,,,,
+ram,Kingston Fury Beast DDR4 3200 CL16,KF432C16BBK2/32,32GB 2x16,Tienda Demo C,,usado,45000,,0,desconocido,2026-10-01,Valparaíso,32,2,DDR4,3200,DIMM,,,,,,,,,,,,,,,
+ssd,Kingston NV3 1TB,SNV3S/1000G,1TB,Tienda Demo A,,nuevo,49990,52990,3990,disponible,2026-12-15,Metropolitana,1000,,,,M.2 2280,NVMe,4,80,,,,,,,,,,,,
+ssd,Crucial MX500 1TB,CT1000MX500SSD1,1TB,Tienda Demo B,,nuevo,59990,62990,,disponible,2026-12-14,Metropolitana,1000,,,,"2.5""",SATA,,,,,,,,,,,,,,
+gpu,NVIDIA GeForce RTX 3060 12GB,RTX3060-12G-DEMO,12GB,Tienda Demo A,,nuevo,289990,309990,5990,disponible,2026-12-15,Metropolitana,,,,,,,4,242,2,170,550,8pin,,,12,,,,,6
+gpu,NVIDIA GeForce RTX 3060 12GB,RTX3060-12G-DEMO,12GB,Tienda Demo C,,usado,189990,,,desconocido,2026-12-10,Metropolitana,,,,,,,4,242,2,170,550,8pin,,,12,,,,,6
+gpu,NVIDIA GeForce RTX 3050 6GB LP,RTX3050-6G-LP-DEMO,6GB,Tienda Demo B,,nuevo,199990,214990,,sin-stock,2026-12-14,Metropolitana,,,,,,,4,182,2,70,300,ninguno,si,,6,,,,,4
+cpu,AMD Ryzen 5 5600,100-100000927BOX,,Tienda Demo A,,nuevo,99990,104990,3990,disponible,2026-12-15,Metropolitana,,,,,,,,,,65,,,,AM4,,,,6,12,6
+psu,Fuente 650W 80+ Bronze (demo),PSU650-DEMO,650W,Tienda Demo A,,nuevo,54990,57990,3990,disponible,2026-12-15,Metropolitana,,,,,ATX,,,,,,,,,,,650,,,,

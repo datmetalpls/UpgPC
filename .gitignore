@@ -1,0 +1,6 @@
+dist/
+/out/
+*.exe
+/manual.json
+/inventario*.json
+/informe*.*

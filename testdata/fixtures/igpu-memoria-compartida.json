@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "igpu-memoria-compartida",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {"type": {"v": "mini", "p": "detectado"}, "manufacturer": {"v": "Mini PC genérico", "p": "detectado"}, "model": {"v": "Mini PC Ryzen (fixture)", "p": "detectado"}, "oem": {"v": true, "p": "inferido"}},
+  "cpu": {"name": {"v": "AMD Ryzen 7 5700U with Radeon Graphics", "p": "detectado"}, "vendor": {"v": "AMD", "p": "detectado"}, "cores": {"v": 8, "p": "detectado"}, "threads": {"v": 16, "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {"manufacturer": {"v": "Genérico", "p": "detectado"}, "product": {"v": "FIXTURE-MB", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": true, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 16, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "SO-DIMM", "p": "detectado"},
+    "slots_total": {"v": 2, "p": "detectado"}, "slots_used": {"v": 2, "p": "detectado"},
+    "modules": [
+      {"slot": {"v": "DIMM 0", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "SO-DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}},
+      {"slot": {"v": "DIMM 1", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "SO-DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}
+    ]
+  },
+  "gpus": [{"name": {"v": "AMD Radeon(TM) Graphics", "p": "detectado"}, "vendor": {"v": "AMD", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"},
+            "dedicated_vram_gb": {"v": 0.5, "p": "detectado", "src": "UMA frame buffer"}, "shared_memory_gb": {"v": 7.7, "p": "detectado"}}],
+  "storage": [{"model": {"v": "NVMe 512GB genérico", "p": "detectado"}, "size_gb": {"v": 512, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "NVMe", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 11 Pro", "p": "detectado"}, "version": {"v": "24H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {}
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "desktop-oem-fuente-desconocida",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {
+    "type": {"v": "desktop", "p": "detectado"},
+    "manufacturer": {"v": "Dell Inc.", "p": "detectado"},
+    "model": {"v": "OptiPlex SFF (fixture)", "p": "detectado"},
+    "oem": {"v": true, "p": "detectado"}
+  },
+  "cpu": {"name": {"v": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "cores": {"v": 6, "p": "detectado"}, "threads": {"v": 6, "p": "detectado"}, "socket": {"v": "LGA1151", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {"manufacturer": {"v": "Dell Inc.", "p": "detectado"}, "product": {"v": "0FIXTR", "p": "detectado"}, "chipset": {"v": "Intel Q370", "p": "inferido"}, "bios_version": {"v": "1.20.0", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": true, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 8, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"},
+    "slots_total": {"v": 2, "p": "detectado"}, "slots_used": {"v": 1, "p": "detectado"},
+    "modules": [{"slot": {"v": "DIMM1", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 2666, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}]
+  },
+  "gpus": [{"name": {"v": "Intel(R) UHD Graphics 630", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"}, "dedicated_vram_gb": {"v": 0.125, "p": "detectado"}, "shared_memory_gb": {"v": 3.9, "p": "detectado"}}],
+  "storage": [{"model": {"v": "SK hynix BC501 NVMe 256GB", "p": "detectado"}, "size_gb": {"v": 256, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "NVMe", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 11 Pro", "p": "detectado"}, "version": {"v": "23H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {}
+}

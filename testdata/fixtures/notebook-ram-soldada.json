@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "notebook-ram-soldada",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {
+    "type": {"v": "notebook", "p": "detectado", "src": "cim:Win32_ComputerSystem.PCSystemType=2"},
+    "manufacturer": {"v": "LENOVO", "p": "detectado"},
+    "model": {"v": "Notebook ultraligero 14 (fixture)", "p": "detectado"},
+    "sku": {"v": "FIXTURE-SKU-14ULT", "p": "detectado"},
+    "oem": {"v": true, "p": "detectado"}
+  },
+  "cpu": {
+    "name": {"v": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz", "p": "detectado"},
+    "vendor": {"v": "Intel", "p": "detectado"},
+    "cores": {"v": 4, "p": "detectado"}, "threads": {"v": 8, "p": "detectado"},
+    "base_mhz": {"v": 2400, "p": "detectado"},
+    "arch": {"v": "x64", "p": "detectado"}
+  },
+  "board": {"manufacturer": {"v": "LENOVO", "p": "detectado"}, "product": {"v": "LNVNB161216", "p": "detectado"}, "bios_version": {"v": "FCCN30WW", "p": "detectado"}},
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": true, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 8, "p": "detectado"},
+    "type": {"v": "LPDDR4X", "p": "detectado"},
+    "form_factor": {"v": "soldada", "p": "inferido", "src": "SMBIOS FormFactor=Row of chips + LPDDR"},
+    "slots_total": {"v": 2, "p": "detectado", "src": "SMBIOS (incluye posiciones soldadas)"},
+    "slots_used": {"v": 2, "p": "detectado"},
+    "modules": [
+      {"slot": {"v": "Controller0-ChannelA", "p": "detectado"}, "capacity_gb": {"v": 4, "p": "detectado"}, "type": {"v": "LPDDR4X", "p": "detectado"}, "form_factor": {"v": "Row of chips", "p": "detectado"}, "soldered": {"v": true, "p": "inferido"}},
+      {"slot": {"v": "Controller1-ChannelA", "p": "detectado"}, "capacity_gb": {"v": 4, "p": "detectado"}, "type": {"v": "LPDDR4X", "p": "detectado"}, "form_factor": {"v": "Row of chips", "p": "detectado"}, "soldered": {"v": true, "p": "inferido"}}
+    ]
+  },
+  "gpus": [
+    {"name": {"v": "Intel(R) Iris(R) Xe Graphics", "p": "detectado"}, "vendor": {"v": "Intel", "p": "detectado"}, "kind": {"v": "integrada", "p": "detectado"},
+     "dedicated_vram_gb": {"v": 0.125, "p": "detectado"}, "shared_memory_gb": {"v": 3.9, "p": "detectado"}}
+  ],
+  "storage": [
+    {"model": {"v": "SAMSUNG MZALQ256HBJD", "p": "detectado"}, "size_gb": {"v": 256, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "NVMe", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}
+  ],
+  "os": {"name": {"v": "Windows 11 Home", "p": "detectado"}, "version": {"v": "23H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "battery": {"present": {"v": true, "p": "detectado"}, "design_wh": {"v": 45, "p": "detectado"}, "full_charge_wh": {"v": 36, "p": "detectado"}, "health_pct": {"v": 80, "p": "detectado"}},
+  "manual": {}
+}

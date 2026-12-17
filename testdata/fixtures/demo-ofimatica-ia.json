@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "demo-ofimatica-ia",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {
+    "type": {"v": "desktop", "p": "detectado", "src": "cim:Win32_SystemEnclosure"},
+    "manufacturer": {"v": "To Be Filled By O.E.M.", "p": "detectado"},
+    "model": {"v": "Desktop armado (fixture)", "p": "detectado"},
+    "oem": {"v": false, "p": "inferido", "src": "fabricante genérico en SMBIOS"}
+  },
+  "cpu": {
+    "name": {"v": "AMD Ryzen 5 3600 6-Core Processor", "p": "detectado", "src": "cim:Win32_Processor"},
+    "vendor": {"v": "AMD", "p": "detectado"},
+    "cores": {"v": 6, "p": "detectado"}, "threads": {"v": 12, "p": "detectado"},
+    "base_mhz": {"v": 3600, "p": "detectado"},
+    "socket": {"v": "AM4", "p": "detectado"},
+    "arch": {"v": "x64", "p": "detectado"},
+    "has_npu": {"v": false, "p": "inferido"}
+  },
+  "board": {
+    "manufacturer": {"v": "Micro-Star International Co., Ltd.", "p": "detectado"},
+    "product": {"v": "B450M PRO-VDH MAX (MS-7A38)", "p": "detectado"},
+    "chipset": {"v": "AMD B450", "p": "inferido", "src": "nombre de placa"},
+    "bios_version": {"v": "B.80", "p": "detectado"},
+    "bios_date": {"v": "2021-06-10", "p": "detectado"}
+  },
+  "firmware": {
+    "boot_mode": {"v": "UEFI", "p": "detectado"},
+    "secure_boot": {"v": true, "p": "detectado"},
+    "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}
+  },
+  "memory": {
+    "total_gb": {"v": 8, "p": "detectado"},
+    "type": {"v": "DDR4", "p": "detectado"},
+    "form_factor": {"v": "DIMM", "p": "detectado"},
+    "slots_total": {"v": 2, "p": "detectado", "src": "cim:Win32_PhysicalMemoryArray"},
+    "slots_used": {"v": 1, "p": "detectado"},
+    "max_capacity_gb": {"v": 64, "p": "inferido", "src": "SMBIOS MaxCapacity (no confirmado)"},
+    "modules": [
+      {"slot": {"v": "DIMM 1", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 3200, "p": "detectado"},
+       "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"},
+       "manufacturer": {"v": "Kingston", "p": "detectado"}, "part_number": {"v": "KF432C16BB/8", "p": "detectado"},
+       "soldered": {"v": false, "p": "detectado"}}
+    ]
+  },
+  "gpus": [
+    {"name": {"v": "NVIDIA GeForce GTX 1650", "p": "detectado"}, "vendor": {"v": "NVIDIA", "p": "detectado"},
+     "kind": {"v": "dedicada", "p": "detectado"}, "dedicated_vram_gb": {"v": 4, "p": "detectado", "src": "registro:HardwareInformation.qwMemorySize"},
+     "shared_memory_gb": {"v": 4, "p": "detectado"}}
+  ],
+  "storage": [
+    {"model": {"v": "KINGSTON SA400S37480G", "p": "detectado"}, "size_gb": {"v": 480, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "SATA", "p": "detectado"}, "system": {"v": true, "p": "detectado"}},
+    {"model": {"v": "ST1000DM010-2EP102", "p": "detectado"}, "size_gb": {"v": 1000, "p": "detectado"}, "media_type": {"v": "HDD", "p": "detectado"}, "bus": {"v": "SATA", "p": "detectado"}}
+  ],
+  "os": {"name": {"v": "Windows 11 Home", "p": "detectado"}, "version": {"v": "24H2", "p": "detectado"}, "build": {"v": "26100", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {}
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "scanned_at": "2026-12-15T10:00:00Z",
+  "fixture": "placa-requiere-bios",
+  "scanner": {"version": "fixture", "platform": "fixture", "providers": []},
+  "machine": {"type": {"v": "desktop", "p": "detectado"}, "manufacturer": {"v": "To Be Filled By O.E.M.", "p": "detectado"}, "model": {"v": "Desktop armado AM4 (fixture)", "p": "detectado"}, "oem": {"v": false, "p": "inferido"}},
+  "cpu": {"name": {"v": "AMD Ryzen 5 2600 Six-Core Processor", "p": "detectado"}, "vendor": {"v": "AMD", "p": "detectado"}, "cores": {"v": 6, "p": "detectado"}, "threads": {"v": 12, "p": "detectado"}, "socket": {"v": "AM4", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}},
+  "board": {
+    "manufacturer": {"v": "ASUSTeK COMPUTER INC.", "p": "detectado"},
+    "product": {"v": "PRIME B450M-A (fixture)", "p": "detectado"},
+    "revision": {"v": "Rev X.0x", "p": "detectado"},
+    "chipset": {"v": "AMD B450", "p": "inferido"},
+    "bios_version": {"v": "1820", "p": "detectado"},
+    "bios_date": {"v": "2019-01-15", "p": "detectado"}
+  },
+  "firmware": {"boot_mode": {"v": "UEFI", "p": "detectado"}, "secure_boot": {"v": false, "p": "detectado"}, "tpm_present": {"v": true, "p": "detectado"}, "tpm_version": {"v": "2.0", "p": "detectado"}},
+  "memory": {
+    "total_gb": {"v": 16, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"},
+    "slots_total": {"v": 4, "p": "detectado"}, "slots_used": {"v": 2, "p": "detectado"},
+    "modules": [
+      {"slot": {"v": "DIMM_A2", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 3000, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}},
+      {"slot": {"v": "DIMM_B2", "p": "detectado"}, "capacity_gb": {"v": 8, "p": "detectado"}, "speed_mts": {"v": 3000, "p": "detectado"}, "type": {"v": "DDR4", "p": "detectado"}, "form_factor": {"v": "DIMM", "p": "detectado"}, "soldered": {"v": false, "p": "detectado"}}
+    ]
+  },
+  "gpus": [{"name": {"v": "AMD Radeon RX 580", "p": "detectado"}, "vendor": {"v": "AMD", "p": "detectado"}, "kind": {"v": "dedicada", "p": "detectado"}, "dedicated_vram_gb": {"v": 8, "p": "detectado"}}],
+  "storage": [{"model": {"v": "Crucial P1 500GB", "p": "detectado"}, "size_gb": {"v": 500, "p": "detectado"}, "media_type": {"v": "SSD", "p": "detectado"}, "bus": {"v": "NVMe", "p": "detectado"}, "system": {"v": true, "p": "detectado"}}],
+  "os": {"name": {"v": "Windows 10 Pro", "p": "detectado"}, "version": {"v": "22H2", "p": "detectado"}, "arch": {"v": "x64", "p": "detectado"}, "family": {"v": "windows", "p": "detectado"}},
+  "manual": {
+    "psu_model": {"v": "Fuente 550W 80+ Bronze (fixture)", "p": "usuario"},
+    "psu_watts": {"v": 550, "p": "usuario"},
+    "cooler_max_height_mm": {"v": 150, "p": "usuario"},
+    "supported_cpus": ["Ryzen 5 2600", "Ryzen 5 3600", "Ryzen 5 5600", "Ryzen 7 5700X"],
+    "cpu_min_bios": {"Ryzen 5 3600": "1201", "Ryzen 5 5600": "3002", "Ryzen 7 5700X": "4602"},
+    "model_evidence": {"v": "Lista de CPU soportadas del fabricante (fixture, ficticia)", "p": "usuario"}
+  }
+}
